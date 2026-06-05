@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS – Business Solutions Partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['DM Sans', 'sans-serif'] },
+          colors: {
+            navy: { 900: '#0F172A', 800: '#1E293B', 700: '#334155', 600: '#475569' },
+            electric: '#2563EB',
+            amber: '#F59E0B',
+            amberDark: '#D97706',
+            purple: '#7C3AED',
+            purpleLight: '#8B5CF6',
+            emerald: '#10B981',
+            emeraldDark: '#059669',
+            emeraldLight: '#34D399',
+            slate: { 300: '#CBD5E1', 400: '#94A3B8', 500: '#64748B', 600: '#475569' }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; margin: 0; }
+    .gradient-mesh {
+      position: absolute; top: -20%; right: -10%; width: 70%; height: 80%;
+      background: radial-gradient(ellipse at 60% 40%, rgba(37,99,235,0.18) 0%, rgba(124,58,237,0.10) 40%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    .gradient-mesh-amber {
+      position: absolute; top: -20%; right: -10%; width: 70%; height: 80%;
+      background: radial-gradient(ellipse at 60% 40%, rgba(245,158,11,0.12) 0%, rgba(217,119,6,0.08) 40%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    .gradient-mesh-purple {
+      position: absolute; top: -20%; right: -10%; width: 70%; height: 80%;
+      background: radial-gradient(ellipse at 60% 40%, rgba(124,58,237,0.18) 0%, rgba(139,92,246,0.10) 40%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    .gradient-mesh-emerald {
+      position: absolute; top: -20%; right: -10%; width: 70%; height: 80%;
+      background: radial-gradient(ellipse at 60% 40%, rgba(16,185,129,0.12) 0%, rgba(5,150,105,0.08) 40%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .marquee-track { display: flex; animation: marquee 30s linear infinite; will-change: transform; }
+    .marquee-track:hover { animation-play-state: paused; }
+    .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.10); }
+    .btn-transition { transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease; }
+    .btn-transition:hover { transform: translateY(-1px); }
+    .counter-value { font-variant-numeric: tabular-nums; }
+    @keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    .step-pulse { animation: pulse-soft 2s ease-in-out 1; }
+    .nav-bg-scroll { background-color: transparent; transition: background-color 0.3s ease, backdrop-filter 0.3s ease; }
+    .nav-bg-scroll.scrolled { background-color: rgba(15,23,42,0.95); backdrop-filter: blur(12px); }
+    .option-btn { transition: all 0.2s ease; cursor: pointer; }
+    .option-btn.selected { border-color: #2563EB !important; background-color: rgba(37,99,235,0.08) !important; color: #2563EB !important; }
+    .option-btn-emerald.selected { border-color: #10B981 !important; background-color: rgba(16,185,129,0.08) !important; color: #10B981 !important; }
+    .connecting-line { position: absolute; top: 36px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #2563EB, #F59E0B, #7C3AED); z-index: 0; }
+    .connecting-line-blue { background: linear-gradient(90deg, #2563EB, #3B82F6, #60A5FA); }
+    .connecting-line-amber { background: linear-gradient(90deg, #F59E0B, #FBBF24, #FCD34D); }
+    .connecting-line-purple { background: linear-gradient(90deg, #7C3AED, #8B5CF6, #A78BFA); }
+    .connecting-line-emerald { background: linear-gradient(90deg, #10B981, #34D399, #6EE7B7); }
+    @media (max-width: 768px) { .connecting-line { display: none; } }
+    .fade-section { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-section.visible { opacity: 1; transform: translateY(0); }
+    .check-list li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; font-size: 0.875rem; color: #64748B; }
+    .check-list li::before { content: '✓'; color: currentColor; font-weight: 700; flex-shrink: 0; }
+    .check-list.blue li::before { color: #2563EB; }
+    .check-list.amber-c li::before { color: #F59E0B; }
+    .check-list.purple-c li::before { color: #7C3AED; }
+    .check-list.emerald-c li::before { color: #10B981; }
+    .calc-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+    .calc-row + .calc-row { border-top: 1px solid rgba(255,255,255,0.06); }
+    .calc-divider { border-top: 2px solid rgba(255,255,255,0.12); margin: 4px 0; }
+  </style>
+</head>
+<body data-id="0" class="bg-white text-gray-900">
+  <app-icon data-id="1" hidden data-icon="zap" data-palette="Blue"></app-icon>
+  <app-disclaimer data-id="2" intent="tax"></app-disclaimer>
+
+  <!-- SHARED NAVIGATION -->
+  <header data-id="3" id="main-nav" class="nav-bg-scroll fixed top-0 left-0 right-0 z-50">
+    <div data-id="4" class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-16 md:h-[72px]">
+      <a data-id="5" id="nav-logo" href="#home" class="text-xl md:text-2xl font-bold text-electric tracking-tight">NEXUS</a>
+      <nav data-id="6" class="hidden md:flex items-center gap-8">
+        <a data-id="7" id="nav-solutions" href="#solutions" class="text-sm font-medium text-white/80 hover:text-white transition-colors">Solutions</a>
+        <a data-id="8" id="nav-results" href="#home" data-scroll="results" class="nav-home-section text-sm font-medium text-white/80 hover:text-white transition-colors">Results</a>
+        <a data-id="9" id="nav-how" href="#home" data-scroll="how-it-works" class="nav-home-section text-sm font-medium text-white/80 hover:text-white transition-colors">How It Works</a>
+        <a data-id="10" id="nav-about" href="#home" data-scroll="who-we-serve" class="nav-home-section text-sm font-medium text-white/80 hover:text-white transition-colors">About</a>
+        <a data-id="11" id="nav-talk" href="#home" data-scroll="contact" class="nav-home-section inline-flex items-center px-5 py-2.5 bg-amber text-navy-900 font-semibold text-sm rounded-lg btn-transition hover:bg-amberDark">Let's Talk</a>
+      </nav>
+      <button data-id="12" id="mobile-menu-btn" class="md:hidden p-2 text-white" aria-label="Open menu">
+        <i data-id="13" data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <nav data-id="14" id="mobile-menu" class="hidden fixed inset-0 bg-navy-900 z-[60] flex-col p-6">
+    <div data-id="15" class="flex items-center justify-between mb-10">
+      <span data-id="16" class="text-xl font-bold text-electric">NEXUS</span>
+      <button data-id="17" id="mobile-menu-close" class="p-2 text-white" aria-label="Close menu">
+        <i data-id="18" data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <div data-id="19" class="flex flex-col gap-6">
+      <a data-id="20" href="#solutions" class="mobile-nav-link text-lg font-medium text-white/90 hover:text-electric transition-colors">Solutions</a>
+      <a data-id="21" href="#home" data-scroll="results" class="mobile-nav-link nav-home-section text-lg font-medium text-white/90 hover:text-electric transition-colors">Results</a>
+      <a data-id="22" href="#home" data-scroll="how-it-works" class="mobile-nav-link nav-home-section text-lg font-medium text-white/90 hover:text-electric transition-colors">How It Works</a>
+      <a data-id="23" href="#home" data-scroll="who-we-serve" class="mobile-nav-link nav-home-section text-lg font-medium text-white/90 hover:text-electric transition-colors">About</a>
+      <a data-id="24" href="#home" data-scroll="contact" class="mobile-nav-link nav-home-section inline-flex items-center justify-center px-6 py-3 bg-amber text-navy-900 font-semibold text-base rounded-lg mt-4">Let's Talk</a>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE: HOME ===== -->
+  <div data-id="25" id="page-home">
+    <main data-id="26">
+      <!-- HERO -->
+      <section data-id="27" id="hero" class="relative min-h-screen flex items-center bg-navy-900 overflow-hidden">
+        <div data-id="28" class="gradient-mesh"></div>
+        <div data-id="29" class="relative z-10 max-w-7xl mx-auto px-5 md:px-8 w-full pt-24 pb-16 md:pt-0 md:pb-0">
+          <div data-id="30" class="max-w-3xl">
+            <p data-id="31" class="text-electric text-xs md:text-sm font-semibold uppercase tracking-[0.2em] mb-5">Business Solutions Partner</p>
+            <h1 data-id="32" class="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-white leading-[1.1] mb-6">
+              More value.<br data-id="33"/>For your people,<br data-id="34"/>your customers,<br data-id="35"/>your business.
+            </h1>
+            <p data-id="36" class="text-base md:text-lg text-slate-400 max-w-xl mb-8 leading-relaxed">We build and run programs that fill the gaps — workforce benefits, revenue streams, and customer growth — without adding overhead to your team.</p>
+            <div data-id="37" class="flex flex-col sm:flex-row gap-4 mb-16">
+              <a data-id="38" id="hero-cta-solutions" href="#solutions" class="inline-flex items-center justify-center px-7 py-3.5 bg-amber text-navy-900 font-semibold text-sm rounded-lg btn-transition hover:bg-amberDark min-h-[48px]">See What We Do</a>
+              <a data-id="39" href="#home" data-scroll="contact" class="nav-home-section inline-flex items-center justify-center px-7 py-3.5 border-2 border-white/30 text-white font-semibold text-sm rounded-lg btn-transition hover:border-white/60 min-h-[48px]">Talk to Us</a>
+            </div>
+            <div data-id="40" class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 border-t border-white/10 pt-8">
+              <div data-id="41"><p data-id="42" class="text-3xl md:text-4xl font-bold text-white counter-value" data-target="28" data-suffix="%+">0</p><p data-id="43" class="text-sm text-slate-400 mt-1">Average employee opt-in rate</p></div>
+              <div data-id="44"><p data-id="45" class="text-3xl md:text-4xl font-bold text-white">Zero</p><p data-id="46" class="text-sm text-slate-400 mt-1">Upfront cost to deploy</p></div>
+              <div data-id="47"><p data-id="48" class="text-3xl md:text-4xl font-bold text-white counter-value" data-target="30" data-suffix=" days">0</p><p data-id="49" class="text-sm text-slate-400 mt-1">From yes to live program</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INDUSTRY TICKER -->
+      <section data-id="50" class="bg-navy-800 py-5 overflow-hidden border-t border-white/5">
+        <div data-id="51" class="max-w-7xl mx-auto px-5 md:px-8 mb-3">
+          <p data-id="52" class="text-xs text-slate-500 uppercase tracking-[0.15em] font-medium">Relevant across verticals</p>
+        </div>
+        <div data-id="53" class="relative overflow-hidden">
+          <div data-id="54" class="marquee-track">
+            <div data-id="55" class="flex gap-3 pr-3 shrink-0">
+              <span data-id="56" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Commercial Real Estate</span>
+              <span data-id="57" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Healthcare</span>
+              <span data-id="58" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Hospitality</span>
+              <span data-id="59" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Retail</span>
+              <span data-id="60" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Franchise Networks</span>
+              <span data-id="61" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Professional Services</span>
+              <span data-id="62" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Manufacturing</span>
+              <span data-id="63" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Financial Services</span>
+              <span data-id="64" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Property Management</span>
+              <span data-id="65" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Distribution</span>
+              <span data-id="66" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Logistics</span>
+              <span data-id="67" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Staffing</span>
+            </div>
+            <div data-id="68" class="flex gap-3 pr-3 shrink-0" aria-hidden="true">
+              <span data-id="69" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Commercial Real Estate</span>
+              <span data-id="70" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Healthcare</span>
+              <span data-id="71" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Hospitality</span>
+              <span data-id="72" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Retail</span>
+              <span data-id="73" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Franchise Networks</span>
+              <span data-id="74" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Professional Services</span>
+              <span data-id="75" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Manufacturing</span>
+              <span data-id="76" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Financial Services</span>
+              <span data-id="77" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Property Management</span>
+              <span data-id="78" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Distribution</span>
+              <span data-id="79" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Logistics</span>
+              <span data-id="80" class="inline-block px-4 py-1.5 border border-white/15 rounded-full text-xs text-white/60 whitespace-nowrap">Staffing</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- THREE SERVICE PILLARS -->
+      <section data-id="81" id="solutions-home" class="bg-white py-20 md:py-28 fade-section">
+        <div data-id="82" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="83" class="text-center mb-14 md:mb-16">
+            <p data-id="84" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">What We Do</p>
+            <h2 data-id="85" class="text-3xl md:text-4xl font-bold text-navy-900">Three ways we add value. One partner.</h2>
+          </div>
+          <div data-id="86" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <div data-id="87" class="card-hover bg-white border border-gray-100 rounded-2xl p-7 md:p-8 flex flex-col">
+              <div data-id="88" class="flex items-center gap-3 mb-4">
+                <i data-id="89" data-lucide="users" class="w-6 h-6 text-electric"></i>
+                <span data-id="90" class="inline-block px-3 py-1 bg-blue-50 text-electric text-xs font-semibold rounded-full">Zero cost to deploy</span>
+              </div>
+              <h3 data-id="91" class="text-xl font-bold text-navy-900 mb-3">Give your people benefits they actually use.</h3>
+              <p data-id="92" class="text-sm text-slate-500 leading-relaxed mb-6 flex-1">We bring voluntary benefits, supplemental insurance, and wellness programs directly to your workforce. Employees enroll on their own terms. You take the credit without touching the admin.</p>
+              <div data-id="93" class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-navy-700 mb-5 border-t border-gray-100 pt-5">
+                <span data-id="94">20–35% opt-in</span><span data-id="95" class="text-gray-300">·</span><span data-id="96">Zero HR admin</span><span data-id="97" class="text-gray-300">·</span><span data-id="98">Live in 30 days</span>
+              </div>
+              <a data-id="99" href="#solutions/workforce" class="route-link text-sm font-semibold text-electric hover:text-blue-700 transition-colors inline-flex items-center gap-1">Explore Workforce Programs <i data-id="100" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+            <div data-id="101" class="card-hover bg-white border border-gray-100 rounded-2xl p-7 md:p-8 flex flex-col">
+              <div data-id="102" class="flex items-center gap-3 mb-4">
+                <i data-id="103" data-lucide="trending-up" class="w-6 h-6 text-amber"></i>
+                <span data-id="104" class="inline-block px-3 py-1 bg-amber/10 text-amberDark text-xs font-semibold rounded-full">Revenue without new overhead</span>
+              </div>
+              <h3 data-id="105" class="text-xl font-bold text-navy-900 mb-3">Turn relationships into a new revenue stream.</h3>
+              <p data-id="106" class="text-sm text-slate-500 leading-relaxed mb-6 flex-1">Your employees, customers, and partners are an untapped distribution channel. We build and run programs that generate revenue from relationships you already have — with no upfront costs and no sales team required.</p>
+              <div data-id="107" class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-navy-700 mb-5 border-t border-gray-100 pt-5">
+                <span data-id="108">Revenue share model</span><span data-id="109" class="text-gray-300">·</span><span data-id="110">We run the program</span><span data-id="111" class="text-gray-300">·</span><span data-id="112">Scalable fast</span>
+              </div>
+              <a data-id="113" href="#solutions/revenue" class="route-link text-sm font-semibold text-amber hover:text-amberDark transition-colors inline-flex items-center gap-1">Explore Revenue Programs <i data-id="114" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+            <div data-id="115" class="card-hover bg-white border border-gray-100 rounded-2xl p-7 md:p-8 flex flex-col">
+              <div data-id="116" class="flex items-center gap-3 mb-4">
+                <i data-id="117" data-lucide="zap" class="w-6 h-6 text-purple"></i>
+                <span data-id="118" class="inline-block px-3 py-1 bg-purple/10 text-purple text-xs font-semibold rounded-full">New customers, trusted channels</span>
+              </div>
+              <h3 data-id="119" class="text-xl font-bold text-navy-900 mb-3">Reach new customers through trusted partners.</h3>
+              <p data-id="120" class="text-sm text-slate-500 leading-relaxed mb-6 flex-1">We connect your offer to audiences through established partner networks. No cold outreach required. No upfront ad spend. We handle distribution, compliance, and optimization — you grow.</p>
+              <div data-id="121" class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-navy-700 mb-5 border-t border-gray-100 pt-5">
+                <span data-id="122">Partner-led distribution</span><span data-id="123" class="text-gray-300">·</span><span data-id="124">Cost-per-acquisition</span><span data-id="125" class="text-gray-300">·</span><span data-id="126">We handle compliance</span>
+              </div>
+              <a data-id="127" href="#solutions/growth" class="route-link text-sm font-semibold text-purple hover:text-purpleLight transition-colors inline-flex items-center gap-1">Explore Growth Programs <i data-id="128" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+          </div>
+          <div data-id="129" class="text-center mt-10">
+            <a data-id="130" href="#solutions" class="route-link inline-flex items-center gap-2 text-sm font-semibold text-electric hover:text-blue-700 transition-colors">See All Solutions <i data-id="131" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section data-id="132" id="how-it-works" class="bg-[#F8FAFC] py-20 md:py-28 fade-section">
+        <div data-id="133" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="134" class="text-center mb-14 md:mb-16">
+            <p data-id="135" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">How It Works</p>
+            <h2 data-id="136" class="text-3xl md:text-4xl font-bold text-navy-900">Three steps. Then we take it from there.</h2>
+          </div>
+          <div data-id="137" class="relative">
+            <div data-id="138" class="hidden md:block connecting-line" style="left:16.66%;right:16.66%;top:36px;"></div>
+            <div data-id="139" class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+              <div data-id="140" class="relative z-10 text-center md:text-left">
+                <div data-id="141" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="142" class="text-2xl font-bold text-electric step-num">01</span></div>
+                <h3 data-id="143" class="text-lg font-bold text-navy-900 mb-2">We find your starting point.</h3>
+                <p data-id="144" class="text-sm text-slate-500 leading-relaxed">A 20-minute conversation tells us what your organization needs most — whether that's a benefit for your team, a new revenue stream, or a growth program. No pitch. Just clarity.</p>
+              </div>
+              <div data-id="145" class="relative z-10 text-center md:text-left">
+                <div data-id="146" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="147" class="text-2xl font-bold text-amber step-num">02</span></div>
+                <h3 data-id="148" class="text-lg font-bold text-navy-900 mb-2">We build and launch it.</h3>
+                <p data-id="149" class="text-sm text-slate-500 leading-relaxed">We handle setup, compliance, communications, and enrollment. Your team approves the approach. We run the program. Most programs go live within 30 days.</p>
+              </div>
+              <div data-id="150" class="relative z-10 text-center md:text-left">
+                <div data-id="151" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="152" class="text-2xl font-bold text-purple step-num">03</span></div>
+                <h3 data-id="153" class="text-lg font-bold text-navy-900 mb-2">You see results. We keep it running.</h3>
+                <p data-id="154" class="text-sm text-slate-500 leading-relaxed">Monthly reporting on metrics that matter — opt-in rates, revenue generated, customers reached. Every program is designed to compound over time as trust builds.</p>
+              </div>
+            </div>
+          </div>
+          <p data-id="155" class="text-center mt-14 text-base md:text-lg font-bold text-navy-900">No long-term contracts. No upfront cost. No overhead for your team.</p>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section data-id="156" id="results" class="bg-white py-20 md:py-28 fade-section">
+        <div data-id="157" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="158" class="text-center mb-14 md:mb-16">
+            <p data-id="159" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">Real Results</p>
+            <h2 data-id="160" class="text-3xl md:text-4xl font-bold text-navy-900">What getting this right looks like.</h2>
+          </div>
+          <div data-id="161" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <div data-id="162" class="card-hover bg-navy-900 rounded-2xl p-7 md:p-8 text-white">
+              <p data-id="163" class="text-5xl md:text-6xl font-bold text-electric mb-2 counter-value" data-target="28" data-suffix="%">0</p>
+              <p data-id="164" class="text-sm text-slate-400 mb-4">Employee opt-in rate in the first 30 days</p>
+              <span data-id="165" class="inline-block px-3 py-1 bg-electric/15 text-electric text-xs font-semibold rounded-full mb-4">Workforce Benefits Program</span>
+              <p data-id="166" class="text-sm text-slate-300 leading-relaxed">Deployed across a commercial property portfolio — 4 locations, 144 employees, zero cost to the organization.</p>
+            </div>
+            <div data-id="167" class="card-hover bg-navy-900 rounded-2xl p-7 md:p-8 text-white">
+              <p data-id="168" class="text-5xl md:text-6xl font-bold text-amber mb-2">$0</p>
+              <p data-id="169" class="text-sm text-slate-400 mb-4">Upfront cost to launch a revenue program</p>
+              <span data-id="170" class="inline-block px-3 py-1 bg-amber/15 text-amber text-xs font-semibold rounded-full mb-4">Revenue Activation</span>
+              <p data-id="171" class="text-sm text-slate-300 leading-relaxed">A mid-market employer generated recurring monthly revenue from an existing employee base in under 60 days.</p>
+            </div>
+            <div data-id="172" class="card-hover bg-navy-900 rounded-2xl p-7 md:p-8 text-white">
+              <p data-id="173" class="text-5xl md:text-6xl font-bold text-purple mb-2"><span data-id="174" class="counter-value" data-target="30" data-suffix="">0</span> days</p>
+              <p data-id="175" class="text-sm text-slate-400 mb-4">Average time from agreement to live program</p>
+              <span data-id="176" class="inline-block px-3 py-1 bg-purple/15 text-purple text-xs font-semibold rounded-full mb-4">End-to-End Deployment</span>
+              <p data-id="177" class="text-sm text-slate-300 leading-relaxed">From first conversation to fully operational — including compliance review, communications, and reporting setup.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHO WE SERVE -->
+      <section data-id="178" id="who-we-serve" class="bg-[#F1F5F9] py-20 md:py-28 fade-section">
+        <div data-id="179" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="180" class="text-center mb-4">
+            <p data-id="181" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">Who We Serve</p>
+            <h2 data-id="182" class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">If you have people — we can help.</h2>
+            <p data-id="183" class="text-base text-slate-500 max-w-2xl mx-auto">Our programs are built to work across organization sizes and industries. The starting point changes. The approach doesn't.</p>
+          </div>
+          <div data-id="184" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-14">
+            <div data-id="185" class="card-hover bg-white rounded-2xl p-7 md:p-8 text-center">
+              <i data-id="186" data-lucide="building" class="w-8 h-8 text-electric mx-auto mb-4"></i>
+              <h3 data-id="187" class="text-lg font-bold text-navy-900 mb-3">SMB</h3>
+              <p data-id="188" class="text-sm text-slate-500 leading-relaxed">10–250 employees. You want the benefits without the HR department. We bring programs that run themselves.</p>
+            </div>
+            <div data-id="189" class="card-hover bg-white rounded-2xl p-7 md:p-8 text-center">
+              <i data-id="190" data-lucide="briefcase" class="w-8 h-8 text-amber mx-auto mb-4"></i>
+              <h3 data-id="191" class="text-lg font-bold text-navy-900 mb-3">Mid-Market</h3>
+              <p data-id="192" class="text-sm text-slate-500 leading-relaxed">250–2,500 employees or multiple locations. You want measurable ROI and scalable deployment across your portfolio.</p>
+            </div>
+            <div data-id="193" class="card-hover bg-white rounded-2xl p-7 md:p-8 text-center">
+              <i data-id="194" data-lucide="globe" class="w-8 h-8 text-purple mx-auto mb-4"></i>
+              <h3 data-id="195" class="text-lg font-bold text-navy-900 mb-3">Enterprise</h3>
+              <p data-id="196" class="text-sm text-slate-500 leading-relaxed">Complex organizations, diverse workforces, or franchise networks. We configure programs that work at scale without adding to your overhead.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section data-id="197" id="contact" class="bg-navy-900 py-20 md:py-28 fade-section">
+        <div data-id="198" class="max-w-3xl mx-auto px-5 md:px-8 text-center">
+          <p data-id="199" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">Get Started</p>
+          <h2 data-id="200" class="text-3xl md:text-4xl font-bold text-white mb-4">20 minutes tells us everything.</h2>
+          <p data-id="201" class="text-base text-slate-400 mb-12">No pitch. No pressure. Just a clear picture of what's possible for your organization.</p>
+          <div data-id="202" class="text-left space-y-8">
+            <div data-id="203"><p data-id="204" class="text-sm font-medium text-white mb-3">What's your biggest priority right now?</p>
+              <div data-id="205" class="flex flex-wrap gap-3" data-group="q1">
+                <button data-id="206" class="option-btn px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="benefits">Employee Benefits</button>
+                <button data-id="207" class="option-btn px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="revenue">New Revenue</button>
+                <button data-id="208" class="option-btn px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="growth">Customer Growth</button>
+                <button data-id="209" class="option-btn px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="notsure">Not Sure Yet</button>
+              </div>
+            </div>
+            <div data-id="210"><p data-id="211" class="text-sm font-medium text-white mb-3">How many employees or locations do you manage?</p>
+              <div data-id="212" class="flex flex-wrap gap-3" data-group="q2">
+                <button data-id="213" class="option-btn px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="under50">Under 50</button>
+                <button data-id="214" class="option-btn px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="50-250">50–250</button>
+                <button data-id="215" class="option-btn px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="250-1000">250–1,000</button>
+                <button data-id="216" class="option-btn px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="1000+">1,000+</button>
+              </div>
+            </div>
+            <div data-id="217"><p data-id="218" class="text-sm font-medium text-white mb-3">When are you looking to move?</p>
+              <div data-id="219" class="flex flex-wrap gap-3" data-group="q3">
+                <button data-id="220" class="option-btn px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="asap">ASAP</button>
+                <button data-id="221" class="option-btn px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="90days">Next 90 days</button>
+                <button data-id="222" class="option-btn px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="exploring">Just exploring</button>
+              </div>
+            </div>
+          </div>
+          <div data-id="223" class="mt-10">
+            <button data-id="224" id="book-call-btn" disabled class="w-full sm:w-auto px-10 py-4 bg-slate-600 text-white/50 font-semibold text-base rounded-lg cursor-not-allowed transition-all duration-300 min-h-[52px]">Book Your 20-Minute Call</button>
+            <p data-id="225" class="text-sm text-slate-500 mt-4">Or call us directly: <span data-id="226" class="text-white font-medium">(954) 555-0100</span></p>
+            <p data-id="227" class="text-xs text-slate-500 mt-1">Response within 1 business day</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== PAGE: SOLUTIONS HUB ===== -->
+  <div data-id="228" id="page-solutions" class="hidden">
+    <main data-id="229">
+      <!-- HERO -->
+      <section data-id="230" class="relative min-h-[70vh] flex items-center bg-navy-900 overflow-hidden">
+        <div data-id="231" class="gradient-mesh"></div>
+        <div data-id="232" class="relative z-10 max-w-7xl mx-auto px-5 md:px-8 w-full pt-28 pb-16">
+          <a data-id="233" href="#home" class="route-link inline-flex items-center gap-1 text-sm text-electric hover:text-blue-400 transition-colors mb-8"><i data-id="234" data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home</a>
+          <p data-id="235" class="text-electric text-xs md:text-sm font-semibold uppercase tracking-[0.2em] mb-5">Our Solutions</p>
+          <h1 data-id="236" class="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold text-white leading-[1.1] mb-2">Everything we do starts with one question:</h1>
+          <h1 data-id="237" class="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold text-amber leading-[1.1] mb-6">What does your business need most right now?</h1>
+          <p data-id="238" class="text-base md:text-lg text-slate-400 max-w-2xl mb-12 leading-relaxed">We match your organization with the right program from day one — and build from there. Every solution we offer is low-friction, measurable, and designed to compound as your business grows.</p>
+          <div data-id="239" class="flex flex-wrap gap-4">
+            <span data-id="240" class="inline-flex items-center px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm text-white/70"><span data-id="241" class="font-semibold text-white mr-1">3</span> solution categories</span>
+            <span data-id="242" class="inline-flex items-center px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm text-white/70"><span data-id="243" class="font-semibold text-white mr-1">12+</span> program types</span>
+            <span data-id="244" class="inline-flex items-center px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm text-white/70"><span data-id="245" class="font-semibold text-white mr-1">30-day</span> average deployment</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- THREE PILLAR CARDS -->
+      <section data-id="246" class="bg-white py-20 md:py-28 fade-section">
+        <div data-id="247" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="248" class="text-center mb-14 md:mb-16">
+            <p data-id="249" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">Choose Your Starting Point</p>
+            <h2 data-id="250" class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">Most clients start with one. Most come back for all three.</h2>
+            <p data-id="251" class="text-base text-slate-500 max-w-2xl mx-auto">There's no wrong entry point. We'll tell you which program fits best in 20 minutes.</p>
+          </div>
+          <div data-id="252" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div data-id="253" class="card-hover bg-white border border-gray-200 rounded-2xl p-8 md:p-10 flex flex-col">
+              <div data-id="254" class="flex items-center justify-between mb-5">
+                <i data-id="255" data-lucide="users" class="w-8 h-8 text-electric"></i>
+                <span data-id="256" class="text-xs font-bold text-slate-300">01</span>
+              </div>
+              <span data-id="257" class="inline-block px-3 py-1 bg-blue-50 text-electric text-xs font-semibold rounded-full mb-4 self-start">Zero upfront cost</span>
+              <h3 data-id="258" class="text-2xl font-bold text-navy-900 mb-3">Workforce Value</h3>
+              <p data-id="259" class="text-sm text-slate-500 leading-relaxed mb-5 flex-1">Voluntary benefits and employee programs that your people actually use — deployed at no cost to you, with no HR administration required.</p>
+              <ul data-id="260" class="check-list blue mb-6">
+                <li data-id="261">Voluntary life and supplemental insurance</li>
+                <li data-id="262">Wellness and financial programs</li>
+                <li data-id="263">Fully compliant, fully managed</li>
+              </ul>
+              <div data-id="264" class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-navy-700 mb-6 border-t border-gray-100 pt-5">
+                <span data-id="265">20–35% opt-in</span><span data-id="266" class="text-gray-300">·</span><span data-id="267">Zero HR admin</span><span data-id="268" class="text-gray-300">·</span><span data-id="269">Live in 30 days</span>
+              </div>
+              <a data-id="270" href="#solutions/workforce" class="route-link inline-flex items-center justify-center gap-2 px-6 py-3 bg-electric text-white font-semibold text-sm rounded-lg btn-transition hover:bg-blue-700 min-h-[48px]">Explore Workforce Value <i data-id="271" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+            <div data-id="272" class="card-hover bg-white border border-gray-200 rounded-2xl p-8 md:p-10 flex flex-col">
+              <div data-id="273" class="flex items-center justify-between mb-5">
+                <i data-id="274" data-lucide="trending-up" class="w-8 h-8 text-amber"></i>
+                <span data-id="275" class="text-xs font-bold text-slate-300">02</span>
+              </div>
+              <span data-id="276" class="inline-block px-3 py-1 bg-amber/10 text-amberDark text-xs font-semibold rounded-full mb-4 self-start">Revenue share model</span>
+              <h3 data-id="277" class="text-2xl font-bold text-navy-900 mb-3">Revenue Activation</h3>
+              <p data-id="278" class="text-sm text-slate-500 leading-relaxed mb-5 flex-1">Turn your existing employee, customer, and partner relationships into a recurring revenue stream — without a sales team or upfront investment.</p>
+              <ul data-id="279" class="check-list amber-c mb-6">
+                <li data-id="280">Partnership revenue programs</li>
+                <li data-id="281">Distribution channel development</li>
+                <li data-id="282">We source, run, and optimize</li>
+              </ul>
+              <div data-id="283" class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-navy-700 mb-6 border-t border-gray-100 pt-5">
+                <span data-id="284">$0 upfront</span><span data-id="285" class="text-gray-300">·</span><span data-id="286">Revenue-share structure</span><span data-id="287" class="text-gray-300">·</span><span data-id="288">First revenue in 60 days</span>
+              </div>
+              <a data-id="289" href="#solutions/revenue" class="route-link inline-flex items-center justify-center gap-2 px-6 py-3 bg-amber text-navy-900 font-semibold text-sm rounded-lg btn-transition hover:bg-amberDark min-h-[48px]">Explore Revenue Activation <i data-id="290" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+            <div data-id="291" class="card-hover bg-white border border-gray-200 rounded-2xl p-8 md:p-10 flex flex-col">
+              <div data-id="292" class="flex items-center justify-between mb-5">
+                <i data-id="293" data-lucide="zap" class="w-8 h-8 text-purple"></i>
+                <span data-id="294" class="text-xs font-bold text-slate-300">03</span>
+              </div>
+              <span data-id="295" class="inline-block px-3 py-1 bg-purple/10 text-purple text-xs font-semibold rounded-full mb-4 self-start">Cost-per-acquisition model</span>
+              <h3 data-id="296" class="text-2xl font-bold text-navy-900 mb-3">Customer Growth</h3>
+              <p data-id="297" class="text-sm text-slate-500 leading-relaxed mb-5 flex-1">Reach new customers through partner channels they already trust. We handle distribution, compliance, and reporting — you grow without the overhead.</p>
+              <ul data-id="298" class="check-list purple-c mb-6">
+                <li data-id="299">Partner channel distribution</li>
+                <li data-id="300">Co-marketing and referral programs</li>
+                <li data-id="301">Full compliance management</li>
+              </ul>
+              <div data-id="302" class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-navy-700 mb-6 border-t border-gray-100 pt-5">
+                <span data-id="303">No ad spend</span><span data-id="304" class="text-gray-300">·</span><span data-id="305">Partner-vetted audiences</span><span data-id="306" class="text-gray-300">·</span><span data-id="307">Measurable every step</span>
+              </div>
+              <a data-id="308" href="#solutions/growth" class="route-link inline-flex items-center justify-center gap-2 px-6 py-3 bg-purple text-white font-semibold text-sm rounded-lg btn-transition hover:bg-purpleLight min-h-[48px]">Explore Customer Growth <i data-id="309" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+          </div>
+
+          <!-- FEATURED TAX SAVINGS CARD -->
+          <div data-id="310" id="solutions-featured-tax" class="mt-12 card-hover bg-[#F0FDF4] border-2 border-emerald/20 rounded-2xl p-8 md:p-10 flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
+            <div data-id="311" class="flex-1">
+              <div data-id="312" class="flex items-center gap-3 mb-4">
+                <i data-id="313" data-lucide="leaf" class="w-7 h-7 text-emerald"></i>
+                <span data-id="314" class="inline-block px-3 py-1 bg-emerald/10 text-emeraldDark text-xs font-semibold rounded-full">Featured Benefit Program</span>
+              </div>
+              <h3 data-id="315" class="text-2xl md:text-3xl font-bold text-navy-900 mb-3">Reduce payroll taxes. Reward your employees. Zero net cost.</h3>
+              <p data-id="316" class="text-sm text-slate-500 leading-relaxed mb-6">An IRS-approved wellness program that saves employers up to $640 per full-time employee per year while increasing employee take-home pay.</p>
+              <a data-id="317" href="#solutions/wellness" class="route-link inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-amber text-navy-900 font-semibold text-sm rounded-lg btn-transition hover:bg-amberDark min-h-[48px]">Explore Tax Savings Program <i data-id="318" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+            <div data-id="319" class="flex flex-wrap lg:flex-col gap-3">
+              <span data-id="320" class="inline-flex items-center px-4 py-2.5 bg-white border border-emerald/20 rounded-full text-sm text-navy-700 font-medium whitespace-nowrap"><span data-id="321" class="font-bold text-emerald mr-1.5">Up to $640</span>/employee/yr</span>
+              <span data-id="322" class="inline-flex items-center px-4 py-2.5 bg-white border border-emerald/20 rounded-full text-sm text-navy-700 font-medium whitespace-nowrap"><span data-id="323" class="font-bold text-emerald mr-1.5">85–90%</span>participation</span>
+              <span data-id="324" class="inline-flex items-center px-4 py-2.5 bg-white border border-emerald/20 rounded-full text-sm text-navy-700 font-medium whitespace-nowrap"><span data-id="325" class="font-bold text-emerald mr-1.5">Zero</span>net cost to deploy</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW PROGRAMS STACK -->
+      <section data-id="326" class="bg-[#F8FAFC] py-16 md:py-24 fade-section">
+        <div data-id="327" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="328" class="text-center mb-14">
+            <p data-id="329" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">How It All Fits Together</p>
+            <h2 data-id="330" class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">These aren't separate products. They're a system.</h2>
+            <p data-id="331" class="text-base text-slate-500 max-w-3xl mx-auto leading-relaxed">Each program we offer is designed to stand alone — but they work better together. Workforce Value builds trust with your team. Revenue Activation monetizes that trust. Customer Growth expands your reach through the relationships you've already built. Most of our long-term partners started with one program and expanded naturally over time.</p>
+          </div>
+          <div data-id="332" class="relative">
+            <div data-id="333" class="hidden md:block connecting-line" style="left:16.66%;right:16.66%;top:36px;"></div>
+            <div data-id="334" class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+              <div data-id="335" class="relative z-10 text-center md:text-left">
+                <div data-id="336" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="337" class="text-2xl font-bold text-electric">01</span></div>
+                <h3 data-id="338" class="text-lg font-bold text-navy-900 mb-2">Start with Workforce Value</h3>
+                <p data-id="339" class="text-sm text-slate-500 leading-relaxed">Build trust with your team. Zero risk, immediate impact.</p>
+              </div>
+              <div data-id="340" class="relative z-10 text-center md:text-left">
+                <div data-id="341" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="342" class="text-2xl font-bold text-amber">02</span></div>
+                <h3 data-id="343" class="text-lg font-bold text-navy-900 mb-2">Add Revenue Activation</h3>
+                <p data-id="344" class="text-sm text-slate-500 leading-relaxed">Turn that trust into a new revenue stream.</p>
+              </div>
+              <div data-id="345" class="relative z-10 text-center md:text-left">
+                <div data-id="346" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="347" class="text-2xl font-bold text-purple">03</span></div>
+                <h3 data-id="348" class="text-lg font-bold text-navy-900 mb-2">Scale with Customer Growth</h3>
+                <p data-id="349" class="text-sm text-slate-500 leading-relaxed">Use your network to reach new audiences.</p>
+              </div>
+            </div>
+          </div>
+          <p data-id="350" class="text-center mt-12 text-sm text-navy-600 italic">The starting point depends on your organization. The destination is always the same — more value, less overhead.</p>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section data-id="351" class="bg-navy-900 py-16 md:py-20 fade-section">
+        <div data-id="352" class="max-w-3xl mx-auto px-5 md:px-8 text-center">
+          <h2 data-id="353" class="text-3xl md:text-4xl font-bold text-white mb-4">Not sure where to start?</h2>
+          <p data-id="354" class="text-base text-slate-400 mb-8">A 20-minute call tells us everything we need to know. We'll tell you exactly which program fits your organization first.</p>
+          <a data-id="355" href="#home" data-scroll="contact" class="nav-home-section inline-flex items-center justify-center px-10 py-4 bg-amber text-navy-900 font-semibold text-base rounded-lg btn-transition hover:bg-amberDark min-h-[52px]">Book Your 20-Minute Call</a>
+          <p data-id="356" class="text-sm text-slate-500 mt-4">(954) 555-0100 · Response within 1 business day</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== PAGE: WORKFORCE VALUE ===== -->
+  <div data-id="357" id="page-workforce" class="hidden">
+    <main data-id="358">
+      <!-- HERO -->
+      <section data-id="359" class="relative min-h-[80vh] flex items-center bg-navy-900 overflow-hidden">
+        <div data-id="360" class="gradient-mesh"></div>
+        <div data-id="361" class="relative z-10 max-w-7xl mx-auto px-5 md:px-8 w-full pt-28 pb-16">
+          <a data-id="362" href="#solutions" class="route-link inline-flex items-center gap-1 text-sm text-electric hover:text-blue-400 transition-colors mb-8"><i data-id="363" data-lucide="arrow-left" class="w-4 h-4"></i> Back to Solutions</a>
+          <p data-id="364" class="text-electric text-xs md:text-sm font-semibold uppercase tracking-[0.2em] mb-5">Workforce Value</p>
+          <h1 data-id="365" class="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold text-white leading-[1.1] mb-6">Your people deserve more.<br data-id="366"/>It costs you nothing to give it.</h1>
+          <p data-id="367" class="text-base md:text-lg text-slate-400 max-w-2xl mb-8 leading-relaxed">Voluntary benefits and employee programs deployed directly into your workforce — no HR admin, no employer cost, no complexity.</p>
+          <div data-id="368" class="flex flex-col sm:flex-row gap-4 mb-12">
+            <a data-id="369" href="#home" data-scroll="contact" class="nav-home-section inline-flex items-center justify-center px-7 py-3.5 bg-amber text-navy-900 font-semibold text-sm rounded-lg btn-transition hover:bg-amberDark min-h-[48px]">Get Started</a>
+            <a data-id="370" href="#wf-proof" class="inline-flex items-center justify-center px-7 py-3.5 border-2 border-white/30 text-white font-semibold text-sm rounded-lg btn-transition hover:border-white/60 min-h-[48px] scroll-link">See Results</a>
+          </div>
+          <div data-id="371" class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 border-t border-white/10 pt-8">
+            <div data-id="372"><p data-id="373" class="text-3xl md:text-4xl font-bold text-white">20–35%</p><p data-id="374" class="text-sm text-slate-400 mt-1">Average employee opt-in</p></div>
+            <div data-id="375"><p data-id="376" class="text-3xl md:text-4xl font-bold text-white">Zero</p><p data-id="377" class="text-sm text-slate-400 mt-1">Cost to the employer</p></div>
+            <div data-id="378"><p data-id="379" class="text-3xl md:text-4xl font-bold text-white">30 days</p><p data-id="380" class="text-sm text-slate-400 mt-1">From approval to live</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- THE PROBLEM -->
+      <section data-id="381" class="bg-white py-20 md:py-28 fade-section">
+        <div data-id="382" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="383" class="text-center mb-14">
+            <p data-id="384" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">The Gap We Fill</p>
+            <h2 data-id="385" class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">Most organizations offer health insurance. Almost none offer what comes next.</h2>
+            <p data-id="386" class="text-base text-slate-500 max-w-3xl mx-auto leading-relaxed">Life insurance, supplemental health coverage, and financial wellness tools are the most requested employee benefits after core health plans — and the least offered. Not because employers don't care. Because setting them up feels complicated. We eliminate that complexity entirely.</p>
+          </div>
+          <div data-id="387" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-id="388" class="border border-gray-200 rounded-2xl p-7 flex flex-col">
+              <i data-id="389" data-lucide="shield-off" class="w-7 h-7 text-electric mb-4"></i>
+              <h3 data-id="390" class="text-lg font-bold text-navy-900 mb-2">The Benefits Gap</h3>
+              <p data-id="391" class="text-sm text-slate-500 leading-relaxed">The average employee has access to basic health insurance and little else. Voluntary benefits — life, supplemental, disability — remain out of reach for most workforces.</p>
+            </div>
+            <div data-id="392" class="border border-gray-200 rounded-2xl p-7 flex flex-col">
+              <i data-id="393" data-lucide="clipboard-x" class="w-7 h-7 text-electric mb-4"></i>
+              <h3 data-id="394" class="text-lg font-bold text-navy-900 mb-2">The Admin Burden</h3>
+              <p data-id="395" class="text-sm text-slate-500 leading-relaxed">HR teams are already stretched. Adding enrollment management, compliance tracking, and ongoing program administration isn't realistic for most organizations.</p>
+            </div>
+            <div data-id="396" class="border border-gray-200 rounded-2xl p-7 flex flex-col">
+              <i data-id="397" data-lucide="dollar-sign" class="w-7 h-7 text-electric mb-4"></i>
+              <h3 data-id="398" class="text-lg font-bold text-navy-900 mb-2">The Cost Assumption</h3>
+              <p data-id="399" class="text-sm text-slate-500 leading-relaxed">Most employers assume adding benefits costs money. In voluntary benefit programs, employees pay their own premiums — the organization pays nothing.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHAT'S INCLUDED -->
+      <section data-id="400" class="bg-[#F8FAFC] py-20 md:py-28 fade-section">
+        <div data-id="401" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="402" class="text-center mb-14">
+            <p data-id="403" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">What We Offer</p>
+            <h2 data-id="404" class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">Programs built for real workforces.</h2>
+            <p data-id="405" class="text-base text-slate-500 max-w-2xl mx-auto">Every program we deploy is voluntary, compliant, and managed end-to-end by our team.</p>
+          </div>
+          <div data-id="406" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div data-id="407" class="card-hover bg-white rounded-2xl p-7 md:p-8 flex flex-col">
+              <div data-id="408" class="flex items-center gap-3 mb-4"><i data-id="409" data-lucide="heart" class="w-6 h-6 text-electric"></i><span data-id="410" class="inline-block px-3 py-1 bg-blue-50 text-electric text-xs font-semibold rounded-full">Most requested</span></div>
+              <h3 data-id="411" class="text-lg font-bold text-navy-900 mb-2">Voluntary Life Insurance</h3>
+              <p data-id="412" class="text-sm text-slate-500 leading-relaxed mb-4">Affordable term life coverage available to all eligible employees — no medical exam required for most applicants. Employees enroll in minutes via mobile or QR code.</p>
+              <p data-id="413" class="text-xs text-navy-700 font-medium">No employer cost · Simplified issue · Family coverage available</p>
+            </div>
+            <div data-id="414" class="card-hover bg-white rounded-2xl p-7 md:p-8 flex flex-col">
+              <div data-id="415" class="flex items-center gap-3 mb-4"><i data-id="416" data-lucide="activity" class="w-6 h-6 text-electric"></i><span data-id="417" class="inline-block px-3 py-1 bg-blue-50 text-electric text-xs font-semibold rounded-full">Gap coverage</span></div>
+              <h3 data-id="418" class="text-lg font-bold text-navy-900 mb-2">Supplemental Health</h3>
+              <p data-id="419" class="text-sm text-slate-500 leading-relaxed mb-4">Hospital indemnity, accident coverage, and critical illness programs that pay employees directly — filling the gap between what insurance covers and what life actually costs.</p>
+              <p data-id="420" class="text-xs text-navy-700 font-medium">Direct-to-employee payout · Portable coverage · No network restrictions</p>
+            </div>
+            <!-- UPDATED: Financial Wellness card now links to wellness page -->
+            <div data-id="421" class="card-hover bg-white rounded-2xl p-7 md:p-8 flex flex-col">
+              <div data-id="422" class="flex items-center gap-3 mb-4"><i data-id="423" data-lucide="bar-chart-2" class="w-6 h-6 text-emerald"></i><span data-id="424" class="inline-block px-3 py-1 bg-emerald/10 text-emeraldDark text-xs font-semibold rounded-full">Tax savings</span></div>
+              <h3 data-id="425" class="text-lg font-bold text-navy-900 mb-2">Financial Wellness</h3>
+              <p data-id="426" class="text-sm text-slate-500 leading-relaxed mb-4">Financial planning tools, debt management resources, and emergency savings programs that give employees real support beyond their paycheck.</p>
+              <p data-id="427" class="text-xs text-navy-700 font-medium">No cost to employer · Digital-first delivery · ERISA compliant</p>
+              <a data-id="428" href="#solutions/wellness" class="route-link text-sm font-semibold text-emerald hover:text-emeraldDark transition-colors inline-flex items-center gap-1 mt-4">Learn About Tax Savings <i data-id="429" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+            <div data-id="430" class="card-hover bg-white rounded-2xl p-7 md:p-8 flex flex-col">
+              <div data-id="431" class="flex items-center gap-3 mb-4"><i data-id="432" data-lucide="sun" class="w-6 h-6 text-electric"></i><span data-id="433" class="inline-block px-3 py-1 bg-slate-100 text-slate-500 text-xs font-semibold rounded-full">In development</span></div>
+              <h3 data-id="434" class="text-lg font-bold text-navy-900 mb-2">Wellness Programs</h3>
+              <p data-id="435" class="text-sm text-slate-500 leading-relaxed mb-4">Mental health support, preventive care incentives, and lifestyle programs that reduce absenteeism and improve employee satisfaction at scale.</p>
+              <p data-id="436" class="text-xs text-navy-700 font-medium">Customizable to workforce · Measurable engagement · We handle the admin</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHO IT'S FOR -->
+      <section data-id="437" class="bg-white py-16 md:py-20 fade-section">
+        <div data-id="438" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="439" class="text-center mb-10">
+            <p data-id="440" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">Who Uses Workforce Value</p>
+            <h2 data-id="441" class="text-3xl md:text-4xl font-bold text-navy-900 mb-6">If you have employees, this works for you.</h2>
+          </div>
+          <div data-id="442" class="flex flex-wrap justify-center gap-3 mb-12">
+            <span data-id="443" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm text-navy-700">🏢 Commercial Real Estate</span>
+            <span data-id="444" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm text-navy-700">🏥 Healthcare</span>
+            <span data-id="445" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm text-navy-700">🏨 Hospitality</span>
+            <span data-id="446" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm text-navy-700">🛒 Retail</span>
+            <span data-id="447" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm text-navy-700">🔗 Franchise Networks</span>
+            <span data-id="448" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm text-navy-700">🏭 Manufacturing</span>
+            <span data-id="449" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm text-navy-700">⚖️ Professional Services</span>
+            <span data-id="450" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm text-navy-700">📦 Distribution &amp; Logistics</span>
+            <span data-id="451" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm text-navy-700">👥 Staffing Agencies</span>
+            <span data-id="452" class="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm text-navy-700">💰 Financial Services</span>
+          </div>
+          <div data-id="453" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-id="454" class="bg-[#F8FAFC] rounded-2xl p-7 text-center">
+              <h3 data-id="455" class="text-lg font-bold text-navy-900 mb-2">SMB (10–250 employees)</h3>
+              <p data-id="456" class="text-sm text-slate-500 leading-relaxed">Simple deployment, instant impact. Most programs live in under 30 days with zero internal resources.</p>
+            </div>
+            <div data-id="457" class="bg-[#F8FAFC] rounded-2xl p-7 text-center">
+              <h3 data-id="458" class="text-lg font-bold text-navy-900 mb-2">Mid-Market (250–2,500)</h3>
+              <p data-id="459" class="text-sm text-slate-500 leading-relaxed">Portfolio-wide deployment, property or location level reporting, and measurable engagement metrics at scale.</p>
+            </div>
+            <div data-id="460" class="bg-[#F8FAFC] rounded-2xl p-7 text-center">
+              <h3 data-id="461" class="text-lg font-bold text-navy-900 mb-2">Enterprise (2,500+)</h3>
+              <p data-id="462" class="text-sm text-slate-500 leading-relaxed">Custom configuration, compliance management, and dedicated program oversight for complex organizations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section data-id="463" class="bg-[#F8FAFC] py-20 md:py-28 fade-section">
+        <div data-id="464" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="465" class="text-center mb-14">
+            <p data-id="466" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">The Process</p>
+            <h2 data-id="467" class="text-3xl md:text-4xl font-bold text-navy-900">Three steps. Then it runs itself.</h2>
+          </div>
+          <div data-id="468" class="relative">
+            <div data-id="469" class="hidden md:block connecting-line connecting-line-blue" style="left:16.66%;right:16.66%;top:36px;"></div>
+            <div data-id="470" class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+              <div data-id="471" class="relative z-10 text-center md:text-left">
+                <div data-id="472" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="473" class="text-2xl font-bold text-electric">01</span></div>
+                <h3 data-id="474" class="text-lg font-bold text-navy-900 mb-2">We assess your workforce.</h3>
+                <p data-id="475" class="text-sm text-slate-500 leading-relaxed">A 20-minute conversation tells us your employee count, locations, and current benefits landscape. We identify the highest-impact program for your organization.</p>
+              </div>
+              <div data-id="476" class="relative z-10 text-center md:text-left">
+                <div data-id="477" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="478" class="text-2xl font-bold text-electric">02</span></div>
+                <h3 data-id="479" class="text-lg font-bold text-navy-900 mb-2">We build and deploy it.</h3>
+                <p data-id="480" class="text-sm text-slate-500 leading-relaxed">We handle all setup, compliance review, communications, and enrollment materials. Your team approves the approach. We do everything else.</p>
+              </div>
+              <div data-id="481" class="relative z-10 text-center md:text-left">
+                <div data-id="482" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="483" class="text-2xl font-bold text-electric">03</span></div>
+                <h3 data-id="484" class="text-lg font-bold text-navy-900 mb-2">Employees enroll. You see results.</h3>
+                <p data-id="485" class="text-sm text-slate-500 leading-relaxed">Employees receive a QR code or link, get an instant quote, and enroll on their own time. You receive a monthly report with opt-in rates, coverage counts, and engagement metrics.</p>
+              </div>
+            </div>
+          </div>
+          <p data-id="486" class="text-center mt-14 text-sm text-navy-600 italic">No long-term contracts. No upfront cost. No overhead for your team.</p>
+        </div>
+      </section>
+
+      <!-- PROOF -->
+      <section data-id="487" id="wf-proof" class="bg-navy-900 py-16 md:py-20 fade-section">
+        <div data-id="488" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="489" class="text-center mb-12">
+            <p data-id="490" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">Real Results</p>
+            <h2 data-id="491" class="text-3xl md:text-4xl font-bold text-white">What getting this right looks like.</h2>
+          </div>
+          <div data-id="492" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-id="493" class="text-center p-6">
+              <p data-id="494" class="text-5xl font-bold text-electric mb-2 counter-value" data-target="28" data-suffix="%+">0</p>
+              <p data-id="495" class="text-sm text-slate-400 mb-2">Employee opt-in in the first 30 days</p>
+              <p data-id="496" class="text-xs text-slate-500">Deployed across commercial real estate portfolio — 4 locations, 144 employees</p>
+            </div>
+            <div data-id="497" class="text-center p-6">
+              <p data-id="498" class="text-5xl font-bold text-electric mb-2">Zero</p>
+              <p data-id="499" class="text-sm text-slate-400 mb-2">Employer cost across every deployment</p>
+              <p data-id="500" class="text-xs text-slate-500">100% voluntary and employee-funded — the organization pays nothing</p>
+            </div>
+            <div data-id="501" class="text-center p-6">
+              <p data-id="502" class="text-5xl font-bold text-electric mb-2 counter-value" data-target="30" data-suffix=" days">0</p>
+              <p data-id="503" class="text-sm text-slate-400 mb-2">Average time from yes to live</p>
+              <p data-id="504" class="text-xs text-slate-500">From first conversation to QR codes in the building and enrollment open</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED TAX SAVINGS CALLOUT -->
+      <section data-id="505" id="wf-tax-callout" class="bg-navy-800 py-10 fade-section">
+        <div data-id="506" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="507" class="flex flex-col md:flex-row items-center gap-6 md:gap-10">
+            <div data-id="508" class="flex-1">
+              <p data-id="509" class="text-emerald text-xs font-semibold uppercase tracking-[0.2em] mb-2">Featured Program</p>
+              <h3 data-id="510" class="text-2xl md:text-3xl font-bold text-white mb-3">Turn your wellness program into a payroll tax savings engine.</h3>
+              <p data-id="511" class="text-sm text-slate-400 leading-relaxed mb-5">Our IRS-approved preventative care program saves employers up to $640 per employee per year in FICA taxes — at zero net cost.</p>
+              <a data-id="512" href="#solutions/wellness" class="route-link inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-amber text-navy-900 font-semibold text-sm rounded-lg btn-transition hover:bg-amberDark min-h-[48px]">See How It Works <i data-id="513" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+            <div data-id="514" class="flex flex-wrap md:flex-col gap-3">
+              <span data-id="515" class="inline-flex items-center px-4 py-2.5 bg-white/5 border border-white/10 rounded-full text-sm text-white/70 whitespace-nowrap"><span data-id="516" class="font-bold text-emerald mr-1.5">$640</span>/employee/yr</span>
+              <span data-id="517" class="inline-flex items-center px-4 py-2.5 bg-white/5 border border-white/10 rounded-full text-sm text-white/70 whitespace-nowrap"><span data-id="518" class="font-bold text-emerald mr-1.5">90%</span>participation</span>
+              <span data-id="519" class="inline-flex items-center px-4 py-2.5 bg-white/5 border border-white/10 rounded-full text-sm text-white/70 whitespace-nowrap"><span data-id="520" class="font-bold text-emerald mr-1.5">Zero</span>net cost</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RELATED -->
+      <section data-id="521" class="bg-white py-16 md:py-20 fade-section">
+        <div data-id="522" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="523" class="text-center mb-10">
+            <p data-id="524" class="text-electric text-xs font-semibold uppercase tracking-[0.2em] mb-3">What Comes Next</p>
+            <h2 data-id="525" class="text-2xl md:text-3xl font-bold text-navy-900">Workforce Value is usually the starting point. Here's what our partners add next.</h2>
+          </div>
+          <div data-id="526" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div data-id="527" class="card-hover border border-gray-200 rounded-2xl p-7 flex flex-col">
+              <i data-id="528" data-lucide="trending-up" class="w-7 h-7 text-amber mb-4"></i>
+              <h3 data-id="529" class="text-lg font-bold text-navy-900 mb-2">Revenue Activation</h3>
+              <p data-id="530" class="text-sm text-slate-500 leading-relaxed mb-4">Once your workforce is engaged, those relationships become a distribution channel for new revenue programs.</p>
+              <a data-id="531" href="#solutions/revenue" class="route-link text-sm font-semibold text-amber hover:text-amberDark transition-colors inline-flex items-center gap-1 mt-auto">Explore Revenue Activation <i data-id="532" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+            <div data-id="533" class="card-hover border border-gray-200 rounded-2xl p-7 flex flex-col">
+              <i data-id="534" data-lucide="zap" class="w-7 h-7 text-purple mb-4"></i>
+              <h3 data-id="535" class="text-lg font-bold text-navy-900 mb-2">Customer Growth</h3>
+              <p data-id="536" class="text-sm text-slate-500 leading-relaxed mb-4">Partner channels can extend your reach to new audiences — without cold outreach or upfront ad spend.</p>
+              <a data-id="537" href="#solutions/growth" class="route-link text-sm font-semibold text-purple hover:text-purpleLight transition-colors inline-flex items-center gap-1 mt-auto">Explore Customer Growth <i data-id="538" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section data-id="539" class="bg-navy-900 py-20 md:py-28 fade-section">
+        <div data-id="540" class="max-w-3xl mx-auto px-5 md:px-8 text-center">
+          <h2 data-id="541" class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to see if it fits?</h2>
+          <p data-id="542" class="text-base text-slate-400 mb-8">A 20-minute call. No pitch. Just a clear picture of what's possible for your workforce.</p>
+          <a data-id="543" href="#home" data-scroll="contact" class="nav-home-section inline-flex items-center justify-center px-10 py-4 bg-amber text-navy-900 font-semibold text-base rounded-lg btn-transition hover:bg-amberDark min-h-[52px]">Book Your 20-Minute Call</a>
+          <p data-id="544" class="text-sm text-slate-500 mt-4">(954) 555-0100 · Response within 1 business day</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== PAGE: REVENUE ACTIVATION ===== -->
+  <div data-id="545" id="page-revenue" class="hidden">
+    <main data-id="546">
+      <section data-id="547" class="relative min-h-[80vh] flex items-center bg-navy-900 overflow-hidden">
+        <div data-id="548" class="gradient-mesh-amber"></div>
+        <div data-id="549" class="relative z-10 max-w-7xl mx-auto px-5 md:px-8 w-full pt-28 pb-16">
+          <a data-id="550" href="#solutions" class="route-link inline-flex items-center gap-1 text-sm text-amber hover:text-amberDark transition-colors mb-8"><i data-id="551" data-lucide="arrow-left" class="w-4 h-4"></i> Back to Solutions</a>
+          <p data-id="552" class="text-amber text-xs md:text-sm font-semibold uppercase tracking-[0.2em] mb-5">Revenue Activation</p>
+          <h1 data-id="553" class="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold text-white leading-[1.1] mb-6">You already have what it takes to generate more revenue.</h1>
+          <p data-id="554" class="text-base md:text-lg text-slate-400 max-w-2xl mb-8 leading-relaxed">Your existing relationships — employees, customers, partners — are an untapped distribution channel. We build revenue programs on top of the trust you've already earned.</p>
+          <div data-id="555" class="flex flex-col sm:flex-row gap-4 mb-12">
+            <a data-id="556" href="#rev-how" class="inline-flex items-center justify-center px-7 py-3.5 bg-amber text-navy-900 font-semibold text-sm rounded-lg btn-transition hover:bg-amberDark min-h-[48px] scroll-link">See How It Works</a>
+            <a data-id="557" href="#home" data-scroll="contact" class="nav-home-section inline-flex items-center justify-center px-7 py-3.5 border-2 border-white/30 text-white font-semibold text-sm rounded-lg btn-transition hover:border-white/60 min-h-[48px]">Talk to Us</a>
+          </div>
+          <div data-id="558" class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 border-t border-white/10 pt-8">
+            <div data-id="559"><p data-id="560" class="text-3xl md:text-4xl font-bold text-white">$0 upfront</p><p data-id="561" class="text-sm text-slate-400 mt-1">Revenue share model — no risk</p></div>
+            <div data-id="562"><p data-id="563" class="text-3xl md:text-4xl font-bold text-white">60 days</p><p data-id="564" class="text-sm text-slate-400 mt-1">Average time to first revenue</p></div>
+            <div data-id="565"><p data-id="566" class="text-3xl md:text-4xl font-bold text-white">100%</p><p data-id="567" class="text-sm text-slate-400 mt-1">Managed by our team</p></div>
+          </div>
+        </div>
+      </section>
+      <section data-id="568" class="bg-white py-20 md:py-28 fade-section">
+        <div data-id="569" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="570" class="text-center mb-14">
+            <p data-id="571" class="text-amber text-xs font-semibold uppercase tracking-[0.2em] mb-3">The Opportunity Most Businesses Miss</p>
+            <h2 data-id="572" class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">Revenue is already sitting inside your organization. It's just not activated.</h2>
+            <p data-id="573" class="text-base text-slate-500 max-w-3xl mx-auto leading-relaxed">Most businesses invest significantly in sales and marketing to find new customers. But they overlook the most efficient channel they have: the relationships they already own. Employees, customers, and partners who already trust your brand are the most cost-effective distribution channel available — if you build the right programs on top of them.</p>
+          </div>
+          <div data-id="574" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-id="575" class="border border-gray-200 rounded-2xl p-7 flex flex-col">
+              <i data-id="576" data-lucide="users" class="w-7 h-7 text-amber mb-4"></i>
+              <h3 data-id="577" class="text-lg font-bold text-navy-900 mb-2">Underutilized Trust</h3>
+              <p data-id="578" class="text-sm text-slate-500 leading-relaxed">Your employees, customers, and partners already trust your brand. That trust has real monetary value — but most organizations never build programs to leverage it.</p>
+            </div>
+            <div data-id="579" class="border border-gray-200 rounded-2xl p-7 flex flex-col">
+              <i data-id="580" data-lucide="trending-down" class="w-7 h-7 text-amber mb-4"></i>
+              <h3 data-id="581" class="text-lg font-bold text-navy-900 mb-2">High Cost of Traditional Growth</h3>
+              <p data-id="582" class="text-sm text-slate-500 leading-relaxed">Traditional advertising and sales programs require significant upfront investment with unpredictable returns. Revenue activation programs generate revenue before you spend it.</p>
+            </div>
+            <div data-id="583" class="border border-gray-200 rounded-2xl p-7 flex flex-col">
+              <i data-id="584" data-lucide="layers" class="w-7 h-7 text-amber mb-4"></i>
+              <h3 data-id="585" class="text-lg font-bold text-navy-900 mb-2">No Infrastructure to Scale</h3>
+              <p data-id="586" class="text-sm text-slate-500 leading-relaxed">Most organizations don't have the infrastructure to run a distribution or partnership program in-house. We bring the infrastructure — you bring the relationships.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-id="587" class="bg-[#F8FAFC] py-20 md:py-28 fade-section">
+        <div data-id="588" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="589" class="text-center mb-14">
+            <p data-id="590" class="text-amber text-xs font-semibold uppercase tracking-[0.2em] mb-3">Revenue Programs We Deploy</p>
+            <h2 data-id="591" class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">Programs that pay for themselves.</h2>
+          </div>
+          <div data-id="592" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div data-id="593" class="card-hover bg-white rounded-2xl p-7 md:p-8 flex flex-col">
+              <div data-id="594" class="flex items-center gap-3 mb-4"><i data-id="595" data-lucide="gift" class="w-6 h-6 text-amber"></i><span data-id="596" class="inline-block px-3 py-1 bg-amber/10 text-amberDark text-xs font-semibold rounded-full">Live now</span></div>
+              <h3 data-id="597" class="text-lg font-bold text-navy-900 mb-2">Benefits-as-Revenue</h3>
+              <p data-id="598" class="text-sm text-slate-500 leading-relaxed mb-4">We deploy voluntary benefits programs through your employee or customer base and share a portion of the revenue generated. You make your audience available. We do the rest.</p>
+              <p data-id="599" class="text-xs text-navy-700 font-medium">Revenue share on every enrolled policy · Zero cost to you · We handle compliance</p>
+            </div>
+            <div data-id="600" class="card-hover bg-white rounded-2xl p-7 md:p-8 flex flex-col">
+              <div data-id="601" class="flex items-center gap-3 mb-4"><i data-id="602" data-lucide="share-2" class="w-6 h-6 text-amber"></i><span data-id="603" class="inline-block px-3 py-1 bg-amber/10 text-amberDark text-xs font-semibold rounded-full">Live now</span></div>
+              <h3 data-id="604" class="text-lg font-bold text-navy-900 mb-2">Partner Distribution</h3>
+              <p data-id="605" class="text-sm text-slate-500 leading-relaxed mb-4">We place our solutions through your existing distribution channels — your franchise network, customer base, or partner community — generating per-acquisition revenue for your organization.</p>
+              <p data-id="606" class="text-xs text-navy-700 font-medium">Per-enrollment revenue model · No sales team required · Scalable immediately</p>
+            </div>
+            <div data-id="607" class="card-hover bg-white rounded-2xl p-7 md:p-8 flex flex-col">
+              <div data-id="608" class="flex items-center gap-3 mb-4"><i data-id="609" data-lucide="repeat" class="w-6 h-6 text-amber"></i><span data-id="610" class="inline-block px-3 py-1 bg-slate-100 text-slate-500 text-xs font-semibold rounded-full">In development</span></div>
+              <h3 data-id="611" class="text-lg font-bold text-navy-900 mb-2">Affiliate &amp; Referral Programs</h3>
+              <p data-id="612" class="text-sm text-slate-500 leading-relaxed mb-4">Structured referral programs that reward your employees, customers, or partners for connecting us with new opportunities — creating a self-sustaining acquisition engine.</p>
+              <p data-id="613" class="text-xs text-navy-700 font-medium">Incentive design included · Compliance-first · Digital tracking</p>
+            </div>
+            <div data-id="614" class="card-hover bg-white rounded-2xl p-7 md:p-8 flex flex-col">
+              <div data-id="615" class="flex items-center gap-3 mb-4"><i data-id="616" data-lucide="link" class="w-6 h-6 text-amber"></i><span data-id="617" class="inline-block px-3 py-1 bg-slate-100 text-slate-500 text-xs font-semibold rounded-full">Custom</span></div>
+              <h3 data-id="618" class="text-lg font-bold text-navy-900 mb-2">Monetized Relationships</h3>
+              <p data-id="619" class="text-sm text-slate-500 leading-relaxed mb-4">For organizations with large or highly engaged employee or customer populations, we design custom revenue programs tailored to your specific relationship assets.</p>
+              <p data-id="620" class="text-xs text-navy-700 font-medium">Custom program design · Dedicated account management · Performance reporting</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-id="621" class="bg-white py-16 md:py-20 fade-section">
+        <div data-id="622" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="623" class="text-center mb-10">
+            <p data-id="624" class="text-amber text-xs font-semibold uppercase tracking-[0.2em] mb-3">Who Uses Revenue Activation</p>
+            <h2 data-id="625" class="text-3xl md:text-4xl font-bold text-navy-900">Any organization with people who trust them.</h2>
+          </div>
+          <div data-id="626" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-id="627" class="bg-[#F8FAFC] rounded-2xl p-7 text-center">
+              <h3 data-id="628" class="text-lg font-bold text-navy-900 mb-2">Employers</h3>
+              <p data-id="629" class="text-sm text-slate-500 leading-relaxed">Any business with 20+ employees can begin generating revenue from voluntary benefit programs immediately.</p>
+            </div>
+            <div data-id="630" class="bg-[#F8FAFC] rounded-2xl p-7 text-center">
+              <h3 data-id="631" class="text-lg font-bold text-navy-900 mb-2">Franchise Operators</h3>
+              <p data-id="632" class="text-sm text-slate-500 leading-relaxed">Franchise networks and multi-location operators can deploy revenue programs across their entire portfolio through a single partnership.</p>
+            </div>
+            <div data-id="633" class="bg-[#F8FAFC] rounded-2xl p-7 text-center">
+              <h3 data-id="634" class="text-lg font-bold text-navy-900 mb-2">Associations &amp; Groups</h3>
+              <p data-id="635" class="text-sm text-slate-500 leading-relaxed">Member organizations, trade associations, and professional groups generate revenue by offering curated programs to their community.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-id="636" id="rev-how" class="bg-[#F8FAFC] py-20 md:py-28 fade-section">
+        <div data-id="637" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="638" class="text-center mb-14">
+            <p data-id="639" class="text-amber text-xs font-semibold uppercase tracking-[0.2em] mb-3">The Process</p>
+            <h2 data-id="640" class="text-3xl md:text-4xl font-bold text-navy-900">We find the revenue. We run the program. You collect.</h2>
+          </div>
+          <div data-id="641" class="relative">
+            <div data-id="642" class="hidden md:block connecting-line connecting-line-amber" style="left:16.66%;right:16.66%;top:36px;"></div>
+            <div data-id="643" class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+              <div data-id="644" class="relative z-10 text-center md:text-left">
+                <div data-id="645" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="646" class="text-2xl font-bold text-amber">01</span></div>
+                <h3 data-id="647" class="text-lg font-bold text-navy-900 mb-2">We identify your channel.</h3>
+                <p data-id="648" class="text-sm text-slate-500 leading-relaxed">We map your existing relationships — employees, customers, partners — and identify which assets have the highest revenue potential. Most organizations have more than they realize.</p>
+              </div>
+              <div data-id="649" class="relative z-10 text-center md:text-left">
+                <div data-id="650" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="651" class="text-2xl font-bold text-amber">02</span></div>
+                <h3 data-id="652" class="text-lg font-bold text-navy-900 mb-2">We build the program.</h3>
+                <p data-id="653" class="text-sm text-slate-500 leading-relaxed">We design the revenue program, handle all compliance requirements, create the communications and enrollment materials, and integrate with your existing workflows. No internal resources required.</p>
+              </div>
+              <div data-id="654" class="relative z-10 text-center md:text-left">
+                <div data-id="655" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="656" class="text-2xl font-bold text-amber">03</span></div>
+                <h3 data-id="657" class="text-lg font-bold text-navy-900 mb-2">Revenue flows. We keep optimizing.</h3>
+                <p data-id="658" class="text-sm text-slate-500 leading-relaxed">Programs launch within 60 days. You receive monthly reporting on enrollments, revenue generated, and program performance. We continuously optimize for better results.</p>
+              </div>
+            </div>
+          </div>
+          <p data-id="659" class="text-center mt-14 text-sm text-navy-600 italic">No sales team. No upfront cost. Revenue before overhead.</p>
+        </div>
+      </section>
+      <section data-id="660" class="bg-navy-900 py-16 md:py-20 fade-section">
+        <div data-id="661" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="662" class="text-center mb-12">
+            <p data-id="663" class="text-amber text-xs font-semibold uppercase tracking-[0.2em] mb-3">Real Results</p>
+            <h2 data-id="664" class="text-3xl md:text-4xl font-bold text-white">Numbers that speak for themselves.</h2>
+          </div>
+          <div data-id="665" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-id="666" class="text-center p-6"><p data-id="667" class="text-5xl font-bold text-amber mb-2">$0</p><p data-id="668" class="text-sm text-slate-400 mb-2">Upfront cost for any revenue program</p><p data-id="669" class="text-xs text-slate-500">Every program we run is structured as revenue-share — you generate revenue before spending anything</p></div>
+            <div data-id="670" class="text-center p-6"><p data-id="671" class="text-5xl font-bold text-amber mb-2 counter-value" data-target="60" data-suffix=" days">0</p><p data-id="672" class="text-sm text-slate-400 mb-2">Average time to first revenue</p><p data-id="673" class="text-xs text-slate-500">From program design to first enrollment — most deployments are live and generating within 60 days</p></div>
+            <div data-id="674" class="text-center p-6"><p data-id="675" class="text-5xl font-bold text-amber mb-2 counter-value" data-target="100" data-suffix="%">0</p><p data-id="676" class="text-sm text-slate-400 mb-2">Program management by our team</p><p data-id="677" class="text-xs text-slate-500">We handle design, compliance, communications, enrollment, and ongoing optimization</p></div>
+          </div>
+        </div>
+      </section>
+      <section data-id="678" class="bg-white py-16 md:py-20 fade-section">
+        <div data-id="679" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="680" class="text-center mb-10">
+            <p data-id="681" class="text-amber text-xs font-semibold uppercase tracking-[0.2em] mb-3">Related Solutions</p>
+            <h2 data-id="682" class="text-2xl md:text-3xl font-bold text-navy-900">Explore more ways we add value.</h2>
+          </div>
+          <div data-id="683" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div data-id="684" class="card-hover border border-gray-200 rounded-2xl p-7 flex flex-col"><i data-id="685" data-lucide="users" class="w-7 h-7 text-electric mb-4"></i><h3 data-id="686" class="text-lg font-bold text-navy-900 mb-2">Workforce Value</h3><p data-id="687" class="text-sm text-slate-500 leading-relaxed mb-4">Revenue programs work best when your workforce is already engaged. Start with benefits to build the foundation.</p><a data-id="688" href="#solutions/workforce" class="route-link text-sm font-semibold text-electric hover:text-blue-700 transition-colors inline-flex items-center gap-1 mt-auto">Explore Workforce Value <i data-id="689" data-lucide="arrow-right" class="w-4 h-4"></i></a></div>
+            <div data-id="690" class="card-hover border border-gray-200 rounded-2xl p-7 flex flex-col"><i data-id="691" data-lucide="zap" class="w-7 h-7 text-purple mb-4"></i><h3 data-id="692" class="text-lg font-bold text-navy-900 mb-2">Customer Growth</h3><p data-id="693" class="text-sm text-slate-500 leading-relaxed mb-4">Revenue Activation and Customer Growth programs share the same infrastructure — adding growth programs is a natural next step.</p><a data-id="694" href="#solutions/growth" class="route-link text-sm font-semibold text-purple hover:text-purpleLight transition-colors inline-flex items-center gap-1 mt-auto">Explore Customer Growth <i data-id="695" data-lucide="arrow-right" class="w-4 h-4"></i></a></div>
+          </div>
+        </div>
+      </section>
+      <section data-id="696" class="bg-navy-900 py-20 md:py-28 fade-section">
+        <div data-id="697" class="max-w-3xl mx-auto px-5 md:px-8 text-center">
+          <h2 data-id="698" class="text-3xl md:text-4xl font-bold text-white mb-4">Let's find your revenue channel.</h2>
+          <p data-id="699" class="text-base text-slate-400 mb-8">20 minutes is all it takes to identify the highest-value program for your organization.</p>
+          <a data-id="700" href="#home" data-scroll="contact" class="nav-home-section inline-flex items-center justify-center px-10 py-4 bg-amber text-navy-900 font-semibold text-base rounded-lg btn-transition hover:bg-amberDark min-h-[52px]">Book Your 20-Minute Call</a>
+          <p data-id="701" class="text-sm text-slate-500 mt-4">(954) 555-0100 · Response within 1 business day</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== PAGE: CUSTOMER GROWTH ===== -->
+  <div data-id="702" id="page-growth" class="hidden">
+    <main data-id="703">
+      <section data-id="704" class="relative min-h-[80vh] flex items-center bg-navy-900 overflow-hidden">
+        <div data-id="705" class="gradient-mesh-purple"></div>
+        <div data-id="706" class="relative z-10 max-w-7xl mx-auto px-5 md:px-8 w-full pt-28 pb-16">
+          <a data-id="707" href="#solutions" class="route-link inline-flex items-center gap-1 text-sm text-purple hover:text-purpleLight transition-colors mb-8"><i data-id="708" data-lucide="arrow-left" class="w-4 h-4"></i> Back to Solutions</a>
+          <p data-id="709" class="text-purple text-xs md:text-sm font-semibold uppercase tracking-[0.2em] mb-5">Customer Growth</p>
+          <h1 data-id="710" class="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold text-white leading-[1.1] mb-6">New customers. No cold outreach.<br data-id="711"/>No upfront ad spend.</h1>
+          <p data-id="712" class="text-base md:text-lg text-slate-400 max-w-2xl mb-8 leading-relaxed">We distribute your offer through partner channels that audiences already trust — and we measure every result, so you only pay for what works.</p>
+          <div data-id="713" class="flex flex-col sm:flex-row gap-4 mb-12">
+            <a data-id="714" href="#home" data-scroll="contact" class="nav-home-section inline-flex items-center justify-center px-7 py-3.5 bg-amber text-navy-900 font-semibold text-sm rounded-lg btn-transition hover:bg-amberDark min-h-[48px]">Get Started</a>
+            <a data-id="715" href="#gr-how" class="inline-flex items-center justify-center px-7 py-3.5 border-2 border-white/30 text-white font-semibold text-sm rounded-lg btn-transition hover:border-white/60 min-h-[48px] scroll-link">See How It Works</a>
+          </div>
+          <div data-id="716" class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 border-t border-white/10 pt-8">
+            <div data-id="717"><p data-id="718" class="text-3xl md:text-4xl font-bold text-white">Zero</p><p data-id="719" class="text-sm text-slate-400 mt-1">Cold outreach required</p></div>
+            <div data-id="720"><p data-id="721" class="text-3xl md:text-4xl font-bold text-white">100%</p><p data-id="722" class="text-sm text-slate-400 mt-1">Partner-verified audiences</p></div>
+            <div data-id="723"><p data-id="724" class="text-3xl md:text-4xl font-bold text-white">CPA model</p><p data-id="725" class="text-sm text-slate-400 mt-1">You pay for results, not attempts</p></div>
+          </div>
+        </div>
+      </section>
+      <section data-id="726" class="bg-white py-20 md:py-28 fade-section">
+        <div data-id="727" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="728" class="text-center mb-14">
+            <p data-id="729" class="text-purple text-xs font-semibold uppercase tracking-[0.2em] mb-3">Why Traditional Acquisition Breaks Down</p>
+            <h2 data-id="730" class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">The cost of finding new customers keeps going up. The results keep getting harder to predict.</h2>
+            <p data-id="731" class="text-base text-slate-500 max-w-3xl mx-auto leading-relaxed">Digital advertising costs have increased dramatically across every channel. Cold outreach response rates are declining. And brand-new customers — reached through anonymous channels — convert at a fraction of the rate of warm referrals. The businesses growing most efficiently right now are the ones reaching new audiences through trusted intermediaries.</p>
+          </div>
+          <div data-id="732" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-id="733" class="border border-gray-200 rounded-2xl p-7 flex flex-col"><i data-id="734" data-lucide="trending-up" class="w-7 h-7 text-purple mb-4"></i><h3 data-id="735" class="text-lg font-bold text-navy-900 mb-2">Rising Acquisition Costs</h3><p data-id="736" class="text-sm text-slate-500 leading-relaxed">Cost-per-acquisition through traditional digital channels has increased 3–5x over the past five years. The audiences who convert at the highest rates are the ones you can't reach with ads.</p></div>
+            <div data-id="737" class="border border-gray-200 rounded-2xl p-7 flex flex-col"><i data-id="738" data-lucide="wifi-off" class="w-7 h-7 text-purple mb-4"></i><h3 data-id="739" class="text-lg font-bold text-navy-900 mb-2">Cold Audiences Don't Convert</h3><p data-id="740" class="text-sm text-slate-500 leading-relaxed">Reaching a new customer through a brand they already trust produces 3–4x better conversion rates than reaching the same person through a cold channel. Trust is the missing variable.</p></div>
+            <div data-id="741" class="border border-gray-200 rounded-2xl p-7 flex flex-col"><i data-id="742" data-lucide="puzzle" class="w-7 h-7 text-purple mb-4"></i><h3 data-id="743" class="text-lg font-bold text-navy-900 mb-2">No Infrastructure for Partnerships</h3><p data-id="744" class="text-sm text-slate-500 leading-relaxed">Building and managing a partner distribution network requires legal infrastructure, compliance expertise, and ongoing account management that most organizations don't have in-house.</p></div>
+          </div>
+        </div>
+      </section>
+      <section data-id="745" class="bg-[#F8FAFC] py-20 md:py-28 fade-section">
+        <div data-id="746" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="747" class="text-center mb-14"><p data-id="748" class="text-purple text-xs font-semibold uppercase tracking-[0.2em] mb-3">Growth Programs We Deploy</p><h2 data-id="749" class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">Distribution through trust. Results you can measure.</h2></div>
+          <div data-id="750" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div data-id="751" class="card-hover bg-white rounded-2xl p-7 md:p-8 flex flex-col"><div data-id="752" class="flex items-center gap-3 mb-4"><i data-id="753" data-lucide="share-2" class="w-6 h-6 text-purple"></i><span data-id="754" class="inline-block px-3 py-1 bg-purple/10 text-purple text-xs font-semibold rounded-full">Live now</span></div><h3 data-id="755" class="text-lg font-bold text-navy-900 mb-2">Partner Channel Distribution</h3><p data-id="756" class="text-sm text-slate-500 leading-relaxed mb-4">We place your offer through established partner organizations — employers, associations, franchise networks — reaching audiences that already have a relationship with the distributing organization.</p><p data-id="757" class="text-xs text-navy-700 font-medium">CPA pricing model · Partner compliance managed · Real-time performance tracking</p></div>
+            <div data-id="758" class="card-hover bg-white rounded-2xl p-7 md:p-8 flex flex-col"><div data-id="759" class="flex items-center gap-3 mb-4"><i data-id="760" data-lucide="megaphone" class="w-6 h-6 text-purple"></i><span data-id="761" class="inline-block px-3 py-1 bg-purple/10 text-purple text-xs font-semibold rounded-full">Live now</span></div><h3 data-id="762" class="text-lg font-bold text-navy-900 mb-2">Employee Advocacy Programs</h3><p data-id="763" class="text-sm text-slate-500 leading-relaxed mb-4">Structured programs that turn your existing employees into your most credible acquisition channel — with incentive design, compliance guardrails, and digital tracking built in.</p><p data-id="764" class="text-xs text-navy-700 font-medium">Incentive structure included · TCPA compliant · Measurable referral attribution</p></div>
+            <div data-id="765" class="card-hover bg-white rounded-2xl p-7 md:p-8 flex flex-col"><div data-id="766" class="flex items-center gap-3 mb-4"><i data-id="767" data-lucide="layers" class="w-6 h-6 text-purple"></i><span data-id="768" class="inline-block px-3 py-1 bg-slate-100 text-slate-500 text-xs font-semibold rounded-full">In development</span></div><h3 data-id="769" class="text-lg font-bold text-navy-900 mb-2">Co-Marketing Programs</h3><p data-id="770" class="text-sm text-slate-500 leading-relaxed mb-4">Joint programs with non-competing partner organizations that share a customer base — reaching new audiences through co-branded offers with built-in trust.</p><p data-id="771" class="text-xs text-navy-700 font-medium">Partner sourcing and management · Shared compliance infrastructure · Revenue share options</p></div>
+            <div data-id="772" class="card-hover bg-white rounded-2xl p-7 md:p-8 flex flex-col"><div data-id="773" class="flex items-center gap-3 mb-4"><i data-id="774" data-lucide="users" class="w-6 h-6 text-purple"></i><span data-id="775" class="inline-block px-3 py-1 bg-slate-100 text-slate-500 text-xs font-semibold rounded-full">Custom</span></div><h3 data-id="776" class="text-lg font-bold text-navy-900 mb-2">Referral Network Development</h3><p data-id="777" class="text-sm text-slate-500 leading-relaxed mb-4">For organizations with complex partner ecosystems, we design and operate custom referral networks with tiered incentive structures and full compliance management.</p><p data-id="778" class="text-xs text-navy-700 font-medium">Custom network design · Multi-tier attribution · Dedicated program management</p></div>
+          </div>
+        </div>
+      </section>
+      <section data-id="779" class="bg-white py-16 md:py-20 fade-section">
+        <div data-id="780" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="781" class="text-center mb-10"><p data-id="782" class="text-purple text-xs font-semibold uppercase tracking-[0.2em] mb-3">Who Uses Customer Growth</p><h2 data-id="783" class="text-3xl md:text-4xl font-bold text-navy-900">Built for businesses that want more — on their terms.</h2></div>
+          <div data-id="784" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-id="785" class="bg-[#F8FAFC] rounded-2xl p-7 text-center"><h3 data-id="786" class="text-lg font-bold text-navy-900 mb-2">Product &amp; Service Businesses</h3><p data-id="787" class="text-sm text-slate-500 leading-relaxed">Any business offering a product or service to consumers or businesses can reach new customers through our partner network without traditional advertising.</p></div>
+            <div data-id="788" class="bg-[#F8FAFC] rounded-2xl p-7 text-center"><h3 data-id="789" class="text-lg font-bold text-navy-900 mb-2">Insurance &amp; Financial Services</h3><p data-id="790" class="text-sm text-slate-500 leading-relaxed">Highly regulated industries benefit most from our compliance-first distribution infrastructure. We manage the complexity so you focus on your product.</p></div>
+            <div data-id="791" class="bg-[#F8FAFC] rounded-2xl p-7 text-center"><h3 data-id="792" class="text-lg font-bold text-navy-900 mb-2">High-Growth Startups</h3><p data-id="793" class="text-sm text-slate-500 leading-relaxed">Early-stage companies can reach qualified audiences through trusted channels without the capital requirements of traditional acquisition programs.</p></div>
+          </div>
+        </div>
+      </section>
+      <section data-id="794" id="gr-how" class="bg-[#F8FAFC] py-20 md:py-28 fade-section">
+        <div data-id="795" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="796" class="text-center mb-14"><p data-id="797" class="text-purple text-xs font-semibold uppercase tracking-[0.2em] mb-3">The Process</p><h2 data-id="798" class="text-3xl md:text-4xl font-bold text-navy-900">We find your audience. We build the channel. We run the program.</h2></div>
+          <div data-id="799" class="relative">
+            <div data-id="800" class="hidden md:block connecting-line connecting-line-purple" style="left:16.66%;right:16.66%;top:36px;"></div>
+            <div data-id="801" class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+              <div data-id="802" class="relative z-10 text-center md:text-left"><div data-id="803" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="804" class="text-2xl font-bold text-purple">01</span></div><h3 data-id="805" class="text-lg font-bold text-navy-900 mb-2">We identify the right channel.</h3><p data-id="806" class="text-sm text-slate-500 leading-relaxed">We assess your offer, your ideal customer profile, and the partner networks best positioned to reach them. Most programs have a clear best-fit channel within 20 minutes of conversation.</p></div>
+              <div data-id="807" class="relative z-10 text-center md:text-left"><div data-id="808" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="809" class="text-2xl font-bold text-purple">02</span></div><h3 data-id="810" class="text-lg font-bold text-navy-900 mb-2">We build the distribution infrastructure.</h3><p data-id="811" class="text-sm text-slate-500 leading-relaxed">We establish partner agreements, design the compliance framework, create the outreach and enrollment materials, and configure the tracking infrastructure — before a single customer is contacted.</p></div>
+              <div data-id="812" class="relative z-10 text-center md:text-left"><div data-id="813" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto md:mx-0"><span data-id="814" class="text-2xl font-bold text-purple">03</span></div><h3 data-id="815" class="text-lg font-bold text-navy-900 mb-2">We deploy, measure, and optimize.</h3><p data-id="816" class="text-sm text-slate-500 leading-relaxed">Programs launch with a defined CPA target. We report on reach, conversion, and cost-per-acquisition monthly — and continuously optimize the channel mix for better results.</p></div>
+            </div>
+          </div>
+          <p data-id="817" class="text-center mt-14 text-sm text-navy-600 italic">No cold audiences. No wasted spend. Every contact is pre-qualified by a trusted partner.</p>
+        </div>
+      </section>
+      <section data-id="818" class="bg-navy-900 py-16 md:py-20 fade-section">
+        <div data-id="819" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="820" class="text-center mb-12"><p data-id="821" class="text-purple text-xs font-semibold uppercase tracking-[0.2em] mb-3">Real Results</p><h2 data-id="822" class="text-3xl md:text-4xl font-bold text-white">Every metric. Measurable.</h2></div>
+          <div data-id="823" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-id="824" class="text-center p-6"><p data-id="825" class="text-5xl font-bold text-purple mb-2">Partner-led</p><p data-id="826" class="text-sm text-slate-400 mb-2">Every audience we reach is pre-qualified</p><p data-id="827" class="text-xs text-slate-500">We never reach a cold audience — every contact comes through an established partner relationship with pre-existing trust</p></div>
+            <div data-id="828" class="text-center p-6"><p data-id="829" class="text-5xl font-bold text-purple mb-2">CPA model</p><p data-id="830" class="text-sm text-slate-400 mb-2">You only pay for what works</p><p data-id="831" class="text-xs text-slate-500">Cost-per-acquisition pricing means your customer acquisition cost is known and fixed before the program launches</p></div>
+            <div data-id="832" class="text-center p-6"><p data-id="833" class="text-5xl font-bold text-purple mb-2">Full stack</p><p data-id="834" class="text-sm text-slate-400 mb-2">Compliance, tracking, and optimization included</p><p data-id="835" class="text-xs text-slate-500">We manage every layer of the program — from partner agreements to TCPA compliance to monthly reporting</p></div>
+          </div>
+        </div>
+      </section>
+      <section data-id="836" class="bg-white py-16 md:py-20 fade-section">
+        <div data-id="837" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="838" class="text-center mb-10"><p data-id="839" class="text-purple text-xs font-semibold uppercase tracking-[0.2em] mb-3">Related Solutions</p><h2 data-id="840" class="text-2xl md:text-3xl font-bold text-navy-900">Explore more ways we add value.</h2></div>
+          <div data-id="841" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div data-id="842" class="card-hover border border-gray-200 rounded-2xl p-7 flex flex-col"><i data-id="843" data-lucide="users" class="w-7 h-7 text-electric mb-4"></i><h3 data-id="844" class="text-lg font-bold text-navy-900 mb-2">Workforce Value</h3><p data-id="845" class="text-sm text-slate-500 leading-relaxed mb-4">Customer Growth programs often work best when paired with Workforce Value — using employee engagement as the foundation for partner distribution.</p><a data-id="846" href="#solutions/workforce" class="route-link text-sm font-semibold text-electric hover:text-blue-700 transition-colors inline-flex items-center gap-1 mt-auto">Explore Workforce Value <i data-id="847" data-lucide="arrow-right" class="w-4 h-4"></i></a></div>
+            <div data-id="848" class="card-hover border border-gray-200 rounded-2xl p-7 flex flex-col"><i data-id="849" data-lucide="trending-up" class="w-7 h-7 text-amber mb-4"></i><h3 data-id="850" class="text-lg font-bold text-navy-900 mb-2">Revenue Activation</h3><p data-id="851" class="text-sm text-slate-500 leading-relaxed mb-4">Many of our growth partners also benefit from Revenue Activation — generating income from the same channels they use to acquire customers.</p><a data-id="852" href="#solutions/revenue" class="route-link text-sm font-semibold text-amber hover:text-amberDark transition-colors inline-flex items-center gap-1 mt-auto">Explore Revenue Activation <i data-id="853" data-lucide="arrow-right" class="w-4 h-4"></i></a></div>
+          </div>
+        </div>
+      </section>
+      <section data-id="854" class="bg-navy-900 py-20 md:py-28 fade-section">
+        <div data-id="855" class="max-w-3xl mx-auto px-5 md:px-8 text-center">
+          <h2 data-id="856" class="text-3xl md:text-4xl font-bold text-white mb-4">Tell us who you're trying to reach.</h2>
+          <p data-id="857" class="text-base text-slate-400 mb-8">In 20 minutes we'll tell you which channels can reach them — and what it will cost per customer.</p>
+          <a data-id="858" href="#home" data-scroll="contact" class="nav-home-section inline-flex items-center justify-center px-10 py-4 bg-amber text-navy-900 font-semibold text-base rounded-lg btn-transition hover:bg-amberDark min-h-[52px]">Book Your 20-Minute Call</a>
+          <p data-id="859" class="text-sm text-slate-500 mt-4">(954) 555-0100 · Response within 1 business day</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== PAGE: WELLNESS / TAX SAVINGS ===== -->
+  <div data-id="860" id="page-wellness" class="hidden">
+    <main data-id="861">
+      <!-- SECTION 1 — HERO -->
+      <section data-id="862" class="relative min-h-screen flex items-center bg-navy-900 overflow-hidden">
+        <div data-id="863" class="gradient-mesh-emerald"></div>
+        <div data-id="864" class="relative z-10 max-w-7xl mx-auto px-5 md:px-8 w-full pt-28 pb-16">
+          <!-- Breadcrumb -->
+          <div data-id="865" class="flex items-center gap-2 mb-8 flex-wrap">
+            <a data-id="866" href="#solutions/workforce" class="route-link inline-flex items-center gap-1 text-sm text-electric hover:text-blue-400 transition-colors"><i data-id="867" data-lucide="arrow-left" class="w-4 h-4"></i> Workforce Value</a>
+            <span data-id="868" class="text-slate-500 text-sm">·</span>
+            <a data-id="869" href="#solutions" class="route-link text-sm text-electric hover:text-blue-400 transition-colors">Solutions</a>
+          </div>
+
+          <p data-id="870" class="text-emerald text-xs md:text-sm font-semibold uppercase tracking-[0.2em] mb-5">Employee Wellness · Payroll Tax Savings</p>
+          <h1 data-id="871" class="text-4xl sm:text-5xl md:text-[60px] font-bold text-white leading-[1.1] mb-6 max-w-[700px]">Save up to $640 per employee.<br data-id="872">Every year.<br data-id="873">IRS-approved.</h1>
+          <p data-id="874" class="text-base md:text-lg text-slate-400 max-w-[560px] mb-8 leading-relaxed">An employer-sponsored preventative care program that reduces your FICA tax liability — while giving employees better benefits and more take-home pay. Zero net cost to your organization.</p>
+
+          <div data-id="875" class="flex flex-col sm:flex-row gap-4 mb-14">
+            <a data-id="876" href="#wellness-cta" class="scroll-link inline-flex items-center justify-center px-7 py-3.5 bg-amber text-navy-900 font-semibold text-sm rounded-lg btn-transition hover:bg-amberDark min-h-[48px]">Get Your Free Tax Savings Analysis</a>
+            <a data-id="877" href="#wellness-how" class="scroll-link inline-flex items-center justify-center px-7 py-3.5 border-2 border-white/30 text-white font-semibold text-sm rounded-lg btn-transition hover:border-white/60 min-h-[48px]">See How It Works</a>
+          </div>
+
+          <!-- Metrics strip -->
+          <div data-id="878" class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 border-t border-white/10 pt-8">
+            <div data-id="879">
+              <p data-id="880" class="text-3xl md:text-4xl font-bold text-white counter-value" data-target="640" data-prefix="$" data-suffix="/yr">0</p>
+              <p data-id="881" class="text-sm text-slate-400 mt-1">FICA savings per FT employee</p>
+            </div>
+            <div data-id="882">
+              <p data-id="883" class="text-3xl md:text-4xl font-bold text-white counter-value" data-target="90" data-suffix="%">0</p>
+              <p data-id="884" class="text-sm text-slate-400 mt-1">Average employee participation rate</p>
+            </div>
+            <div data-id="885">
+              <p data-id="886" class="text-3xl md:text-4xl font-bold text-white">Zero</p>
+              <p data-id="887" class="text-sm text-slate-400 mt-1">Net cost to your organization</p>
+            </div>
+            <div data-id="888">
+              <p data-id="889" class="text-3xl md:text-4xl font-bold text-white counter-value" data-target="1930" data-prefix="$" data-suffix="/yr">0</p>
+              <p data-id="890" class="text-sm text-slate-400 mt-1">Average employee take-home increase</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 — THE DUAL WIN -->
+      <section data-id="891" class="bg-white py-20 md:py-28 fade-section">
+        <div data-id="892" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="893" class="text-center mb-14">
+            <p data-id="894" class="text-emerald text-xs font-semibold uppercase tracking-[0.2em] mb-3">Why It Works</p>
+            <h2 data-id="895" class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">Most programs cost you money. This one saves it.</h2>
+            <p data-id="896" class="text-base text-slate-600 max-w-[600px] mx-auto">The program is structured so employer FICA savings offset the program cost — and employees gain real benefits and real take-home pay simultaneously.</p>
+          </div>
+          <div data-id="897" class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            <!-- For Employers -->
+            <div data-id="898" class="border-l-4 border-electric bg-[#EFF6FF] rounded-r-2xl p-7 md:p-8">
+              <div data-id="899" class="flex items-center gap-3 mb-4">
+                <i data-id="900" data-lucide="building-2" class="w-7 h-7 text-electric"></i>
+                <span data-id="901" class="text-electric font-bold text-xs uppercase tracking-[0.15em]">For Employers</span>
+              </div>
+              <h3 data-id="902" class="text-xl font-bold text-navy-900 mb-4">Reduce payroll taxes without reducing anything else.</h3>
+              <ul data-id="903" class="check-list blue mb-6">
+                <li data-id="904">Up to $639.96 saved per full-time W-2 employee per year</li>
+                <li data-id="905">Savings come from reduced FICA tax liability — not headcount cuts</li>
+                <li data-id="906">Zero out-of-pocket program cost — structured to be self-funding</li>
+                <li data-id="907">No additional work for your HR or payroll team</li>
+                <li data-id="908">Works for businesses of every size, in every state, in every industry</li>
+                <li data-id="909">Generates a free savings analysis before you commit to anything</li>
+              </ul>
+              <span data-id="910" class="inline-block px-3 py-1 bg-blue-50 text-electric text-xs font-semibold rounded-full">IRS-Approved · ERISA Compliant · HIPAA Compliant</span>
+            </div>
+            <!-- For Employees -->
+            <div data-id="911" class="border-l-4 border-emerald bg-[#ECFDF5] rounded-r-2xl p-7 md:p-8">
+              <div data-id="912" class="flex items-center gap-3 mb-4">
+                <i data-id="913" data-lucide="users" class="w-7 h-7 text-emerald"></i>
+                <span data-id="914" class="text-emerald font-bold text-xs uppercase tracking-[0.15em]">For Employees</span>
+              </div>
+              <h3 data-id="915" class="text-xl font-bold text-navy-900 mb-4">Better benefits. More take-home pay. No trade-offs.</h3>
+              <ul data-id="916" class="check-list emerald-c mb-6">
+                <li data-id="917">Average $160+ per month increase in take-home pay</li>
+                <li data-id="918">Access to virtual primary care, urgent care, and mental health support</li>
+                <li data-id="919">1,000+ free prescription medications delivered to their door</li>
+                <li data-id="920">No additional cost to employees — benefits are included in the program</li>
+                <li data-id="921">85–90% participation rate — employees see the value immediately</li>
+                <li data-id="922">Portable benefits that support their whole family</li>
+              </ul>
+              <span data-id="923" class="inline-block px-3 py-1 bg-emerald/10 text-emeraldDark text-xs font-semibold rounded-full">Voluntary · No Impact on Take-Home Pay · Fully Managed</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 — WHAT'S INCLUDED -->
+      <section data-id="924" class="bg-[#F8FAFC] py-20 md:py-28 fade-section">
+        <div data-id="925" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="926" class="text-center mb-14">
+            <p data-id="927" class="text-emerald text-xs font-semibold uppercase tracking-[0.2em] mb-3">Program Benefits</p>
+            <h2 data-id="928" class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">A complete preventative care suite — included.</h2>
+            <p data-id="929" class="text-base text-slate-500 max-w-[580px] mx-auto">Every enrolled employee gets access to a comprehensive wellness platform. No copays, no networks, no hassle.</p>
+          </div>
+          <div data-id="930" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div data-id="931" class="card-hover bg-white rounded-2xl p-6 md:p-7 flex flex-col">
+              <div data-id="932" class="flex items-center justify-between mb-4">
+                <div data-id="933" class="w-10 h-10 rounded-full bg-emerald/10 flex items-center justify-center"><i data-id="934" data-lucide="activity" class="w-5 h-5 text-emerald"></i></div>
+                <span data-id="935" class="inline-block px-3 py-1 bg-emerald/10 text-emeraldDark text-xs font-semibold rounded-full">Included</span>
+              </div>
+              <h3 data-id="936" class="text-lg font-bold text-navy-900 mb-2">Virtual Primary Care</h3>
+              <p data-id="937" class="text-sm text-slate-500 leading-relaxed mb-4 flex-1">Consult with U.S.-trained, board-certified physicians from anywhere in the country. Most appointments scheduled within 1–3 days.</p>
+              <p data-id="938" class="text-xs text-slate-400">Mon–Fri availability · No out-of-pocket costs · Nationwide access</p>
+            </div>
+            <!-- Card 2 -->
+            <div data-id="939" class="card-hover bg-white rounded-2xl p-6 md:p-7 flex flex-col">
+              <div data-id="940" class="flex items-center justify-between mb-4">
+                <div data-id="941" class="w-10 h-10 rounded-full bg-emerald/10 flex items-center justify-center"><i data-id="942" data-lucide="zap" class="w-5 h-5 text-emerald"></i></div>
+                <span data-id="943" class="inline-block px-3 py-1 bg-emerald/10 text-emeraldDark text-xs font-semibold rounded-full">Included</span>
+              </div>
+              <h3 data-id="944" class="text-lg font-bold text-navy-900 mb-2">24/7 Urgent Care</h3>
+              <p data-id="945" class="text-sm text-slate-500 leading-relaxed mb-4 flex-1">Around-the-clock access to providers for urgent health concerns — resolved in minutes, not hours. Over 90% of consultations occur within 10 minutes.</p>
+              <p data-id="946" class="text-xs text-slate-400">24/7 access · 90% within 10 minutes · No ER copays</p>
+            </div>
+            <!-- Card 3 -->
+            <div data-id="947" class="card-hover bg-white rounded-2xl p-6 md:p-7 flex flex-col">
+              <div data-id="948" class="flex items-center justify-between mb-4">
+                <div data-id="949" class="w-10 h-10 rounded-full bg-emerald/10 flex items-center justify-center"><i data-id="950" data-lucide="package" class="w-5 h-5 text-emerald"></i></div>
+                <span data-id="951" class="inline-block px-3 py-1 bg-emerald/10 text-emeraldDark text-xs font-semibold rounded-full">Included</span>
+              </div>
+              <h3 data-id="952" class="text-lg font-bold text-navy-900 mb-2">Free Prescription Medications</h3>
+              <p data-id="953" class="text-sm text-slate-500 leading-relaxed mb-4 flex-1">Access to 1,000+ maintenance medications and 70+ acute medications — delivered to employees' homes at no cost. Pharmacy discount card for all other medications.</p>
+              <p data-id="954" class="text-xs text-slate-400">1,000+ medications · Home delivery · Discount card included</p>
+            </div>
+            <!-- Card 4 -->
+            <div data-id="955" class="card-hover bg-white rounded-2xl p-6 md:p-7 flex flex-col">
+              <div data-id="956" class="flex items-center justify-between mb-4">
+                <div data-id="957" class="w-10 h-10 rounded-full bg-emerald/10 flex items-center justify-center"><i data-id="958" data-lucide="heart" class="w-5 h-5 text-emerald"></i></div>
+                <span data-id="959" class="inline-block px-3 py-1 bg-emerald/10 text-emeraldDark text-xs font-semibold rounded-full">Included</span>
+              </div>
+              <h3 data-id="960" class="text-lg font-bold text-navy-900 mb-2">Mental Health Support</h3>
+              <p data-id="961" class="text-sm text-slate-500 leading-relaxed mb-4 flex-1">24/7 access to master's-level clinicians. Care coordinators match employees to the right provider within 5 days. 88% attend their first session — vs. 30–40% for traditional EAPs.</p>
+              <p data-id="962" class="text-xs text-slate-400">24/7 crisis support · 88% session attendance · Scheduling assistance</p>
+            </div>
+            <!-- Card 5 -->
+            <div data-id="963" class="card-hover bg-white rounded-2xl p-6 md:p-7 flex flex-col">
+              <div data-id="964" class="flex items-center justify-between mb-4">
+                <div data-id="965" class="w-10 h-10 rounded-full bg-emerald/10 flex items-center justify-center"><i data-id="966" data-lucide="trending-up" class="w-5 h-5 text-emerald"></i></div>
+                <span data-id="967" class="inline-block px-3 py-1 bg-emerald/10 text-emeraldDark text-xs font-semibold rounded-full">Included</span>
+              </div>
+              <h3 data-id="968" class="text-lg font-bold text-navy-900 mb-2">Weight Health &amp; Fitness</h3>
+              <p data-id="969" class="text-sm text-slate-500 leading-relaxed mb-4 flex-1">Personalized 1:1 coaching, physician-supervised support, and unlimited access to a premium fitness platform featuring on-demand and live workouts.</p>
+              <p data-id="970" class="text-xs text-slate-400">1:1 coaching · FitOn PRO access · Physician supervised</p>
+            </div>
+            <!-- Card 6 -->
+            <div data-id="971" class="card-hover bg-white rounded-2xl p-6 md:p-7 flex flex-col">
+              <div data-id="972" class="flex items-center justify-between mb-4">
+                <div data-id="973" class="w-10 h-10 rounded-full bg-emerald/10 flex items-center justify-center"><i data-id="974" data-lucide="smartphone" class="w-5 h-5 text-emerald"></i></div>
+                <span data-id="975" class="inline-block px-3 py-1 bg-emerald/10 text-emeraldDark text-xs font-semibold rounded-full">Included</span>
+              </div>
+              <h3 data-id="976" class="text-lg font-bold text-navy-900 mb-2">Wellness App &amp; Portal</h3>
+              <p data-id="977" class="text-sm text-slate-500 leading-relaxed mb-4 flex-1">A personal wellness hub with AI coaching, live group sessions, self-assessments, and resources to support mental well-being and resilience — available anytime, anywhere.</p>
+              <p data-id="978" class="text-xs text-slate-400">AI coaching · Live sessions · Multi-lingual content</p>
+            </div>
+          </div>
+
+          <!-- Compliance callout -->
+          <div data-id="979" class="mt-10 border-l-4 border-amber bg-amber/5 rounded-r-2xl p-6 md:p-7 flex flex-col md:flex-row items-start md:items-center gap-5">
+            <div data-id="980" class="flex items-start gap-3 flex-1">
+              <i data-id="981" data-lucide="shield-check" class="w-6 h-6 text-amber flex-shrink-0 mt-0.5"></i>
+              <p data-id="982" class="text-sm text-slate-600 leading-relaxed">Every benefit in this program is compliant with IRC §213(d), §106(a), §105(b), ERISA, HIPAA, and ADA regulations. The program is designed as an integrated Section 105 plan paired with a Section 125 Cafeteria Plan and your existing ACA-approved medical coverage.</p>
+            </div>
+            <div data-id="983" class="flex flex-wrap gap-2 shrink-0">
+              <span data-id="984" class="inline-block px-3 py-1 border border-amber/30 text-amberDark text-xs font-semibold rounded-full">IRS Compliant</span>
+              <span data-id="985" class="inline-block px-3 py-1 border border-amber/30 text-amberDark text-xs font-semibold rounded-full">HIPAA Compliant</span>
+              <span data-id="986" class="inline-block px-3 py-1 border border-amber/30 text-amberDark text-xs font-semibold rounded-full">ERISA Compliant</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 — THE MATH -->
+      <section data-id="987" id="wellness-math" class="bg-navy-900 py-20 md:py-28 fade-section">
+        <div data-id="988" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="989" class="text-center mb-14">
+            <p data-id="990" class="text-emerald text-xs font-semibold uppercase tracking-[0.2em] mb-3">The Numbers</p>
+            <h2 data-id="991" class="text-3xl md:text-4xl font-bold text-white mb-4">See what this looks like in practice.</h2>
+            <p data-id="992" class="text-base text-slate-400 max-w-2xl mx-auto">These are illustrative figures based on program averages. Your free analysis will show exact numbers for your workforce.</p>
+          </div>
+          <div data-id="993" class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            <!-- Left: Employer -->
+            <div data-id="994" class="bg-navy-800 rounded-xl p-7 md:p-8">
+              <h3 data-id="995" class="text-lg font-bold text-white mb-6">50 Full-Time W-2 Employees</h3>
+              <div data-id="996" class="calc-row"><span data-id="997" class="text-sm text-slate-300">FICA savings per employee / year</span><span data-id="998" class="text-sm font-semibold text-amber">$640</span></div>
+              <div data-id="999" class="calc-row"><span data-id="1000" class="text-sm text-slate-300">× Number of qualifying employees</span><span data-id="1001" class="text-sm font-semibold text-white">50</span></div>
+              <div data-id="1002" class="calc-divider"></div>
+              <div data-id="1003" class="calc-row"><span data-id="1004" class="text-base font-bold text-white">Total Annual Employer Savings</span><span data-id="1005" class="text-xl font-bold text-emerald">$32,000</span></div>
+              <div data-id="1006" class="calc-row"><span data-id="1007" class="text-sm text-slate-400">Program net cost to employer</span><span data-id="1008" class="text-sm text-white">$0</span></div>
+              <div data-id="1009" class="calc-divider"></div>
+              <div data-id="1010" class="calc-row"><span data-id="1011" class="text-base font-bold text-amber">Net benefit to company</span><span data-id="1012" class="text-xl font-bold text-amber">$32,000 / year</span></div>
+              <p data-id="1013" class="text-xs text-slate-500 italic mt-4">Illustrative only. Actual savings vary based on employee salaries and existing deductions. A free analysis will calculate your exact figures.</p>
+            </div>
+            <!-- Right: Employee -->
+            <div data-id="1014" class="bg-navy-800 rounded-xl p-7 md:p-8">
+              <h3 data-id="1015" class="text-lg font-bold text-white mb-6">Per Full-Time Employee</h3>
+              <div data-id="1016" class="calc-row"><span data-id="1017" class="text-sm text-slate-300">Average monthly take-home increase</span><span data-id="1018" class="text-sm font-semibold text-emerald">+$160/mo</span></div>
+              <div data-id="1019" class="calc-row"><span data-id="1020" class="text-sm text-slate-300">Annual take-home increase</span><span data-id="1021" class="text-sm font-semibold text-emerald">+$1,930/yr</span></div>
+              <div data-id="1022" class="calc-row"><span data-id="1023" class="text-sm text-slate-300">Monthly wellness program value</span><span data-id="1024" class="text-sm font-semibold text-white">$1,220</span></div>
+              <div data-id="1025" class="calc-divider"></div>
+              <div data-id="1026" class="calc-row"><span data-id="1027" class="text-sm text-slate-300">Employee cost</span><span data-id="1028" class="text-sm font-semibold text-white">$149/mo*</span></div>
+              <div data-id="1029" class="calc-divider"></div>
+              <div data-id="1030" class="calc-row"><span data-id="1031" class="text-base font-bold text-emerald">Net employee benefit</span><span data-id="1032" class="text-base font-bold text-emerald">More pay + better benefits</span></div>
+              <p data-id="1033" class="text-xs text-slate-500 italic mt-4">*Employee wellness program participation fee — offset by the take-home pay increase from reduced taxable income.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 — WHO QUALIFIES -->
+      <section data-id="1034" class="bg-white py-16 md:py-20 fade-section">
+        <div data-id="1035" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="1036" class="text-center mb-10">
+            <p data-id="1037" class="text-emerald text-xs font-semibold uppercase tracking-[0.2em] mb-3">Eligibility</p>
+            <h2 data-id="1038" class="text-3xl md:text-4xl font-bold text-navy-900">Built for any business with W-2 employees.</h2>
+          </div>
+          <div data-id="1039" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div data-id="1040" class="border border-gray-200 rounded-2xl p-7 text-center flex flex-col items-center">
+              <div data-id="1041" class="w-12 h-12 rounded-full bg-emerald/10 flex items-center justify-center mb-4"><i data-id="1042" data-lucide="user-check" class="w-6 h-6 text-emerald"></i></div>
+              <h3 data-id="1043" class="text-lg font-bold text-navy-900 mb-2">W-2 Employees</h3>
+              <p data-id="1044" class="text-sm text-slate-500 leading-relaxed">The program is designed for full-time W-2 employees. Contract and 1099 workers are not eligible.</p>
+            </div>
+            <div data-id="1045" class="border border-gray-200 rounded-2xl p-7 text-center flex flex-col items-center">
+              <div data-id="1046" class="w-12 h-12 rounded-full bg-emerald/10 flex items-center justify-center mb-4"><i data-id="1047" data-lucide="shield" class="w-6 h-6 text-emerald"></i></div>
+              <h3 data-id="1048" class="text-lg font-bold text-navy-900 mb-2">Existing Health Insurance</h3>
+              <p data-id="1049" class="text-sm text-slate-500 leading-relaxed">Participating employees must have qualifying health insurance coverage. The wellness program integrates with your existing plan — it doesn't replace it.</p>
+            </div>
+            <div data-id="1050" class="border border-gray-200 rounded-2xl p-7 text-center flex flex-col items-center">
+              <div data-id="1051" class="w-12 h-12 rounded-full bg-emerald/10 flex items-center justify-center mb-4"><i data-id="1052" data-lucide="clock" class="w-6 h-6 text-emerald"></i></div>
+              <h3 data-id="1053" class="text-lg font-bold text-navy-900 mb-2">Full-Time Status</h3>
+              <p data-id="1054" class="text-sm text-slate-500 leading-relaxed">Employees must work 30 or more hours per week. Part-time and seasonal workers are assessed on a case-by-case basis.</p>
+            </div>
+          </div>
+          <div data-id="1055" class="bg-emerald text-white text-center rounded-xl py-4 px-6 text-sm font-medium">
+            Works in every state · Every industry · Every business size — from 5 employees to 5,000
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6 — HOW IT WORKS -->
+      <section data-id="1056" id="wellness-how" class="bg-[#F8FAFC] py-20 md:py-28 fade-section">
+        <div data-id="1057" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="1058" class="text-center mb-14">
+            <p data-id="1059" class="text-emerald text-xs font-semibold uppercase tracking-[0.2em] mb-3">The Process</p>
+            <h2 data-id="1060" class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">From discovery to deployed — in weeks, not months.</h2>
+            <p data-id="1061" class="text-base text-slate-500 max-w-2xl mx-auto">We handle every step. Your team approves the approach. Employees enroll and the savings begin.</p>
+          </div>
+          <div data-id="1062" class="relative">
+            <div data-id="1063" class="hidden md:block connecting-line connecting-line-emerald" style="left:10%;right:10%;top:36px;"></div>
+            <div data-id="1064" class="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4">
+              <div data-id="1065" class="relative z-10 text-center">
+                <div data-id="1066" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto"><span data-id="1067" class="text-2xl font-bold text-emerald step-num">01</span></div>
+                <h3 data-id="1068" class="text-base font-bold text-navy-900 mb-2">Discovery Call</h3>
+                <p data-id="1069" class="text-sm text-slate-500 leading-relaxed">A 20-minute call to understand your workforce size, current benefits, and tax situation. No commitment required — just clarity.</p>
+              </div>
+              <div data-id="1070" class="relative z-10 text-center">
+                <div data-id="1071" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto"><span data-id="1072" class="text-2xl font-bold text-emerald step-num">02</span></div>
+                <h3 data-id="1073" class="text-base font-bold text-navy-900 mb-2">Census Collection</h3>
+                <p data-id="1074" class="text-sm text-slate-500 leading-relaxed">We collect a simple employee census — name, compensation, and benefits details. Our team handles the analysis so your HR team doesn't have to.</p>
+              </div>
+              <div data-id="1075" class="relative z-10 text-center">
+                <div data-id="1076" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto"><span data-id="1077" class="text-2xl font-bold text-emerald step-num">03</span></div>
+                <h3 data-id="1078" class="text-base font-bold text-navy-900 mb-2">Your Free Proposal — Within 24 Hours</h3>
+                <p data-id="1079" class="text-sm text-slate-500 leading-relaxed">Within 24 hours of receiving your census, we present a detailed savings proposal showing exactly how much your company saves per employee and in total.</p>
+              </div>
+              <div data-id="1080" class="relative z-10 text-center">
+                <div data-id="1081" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto"><span data-id="1082" class="text-2xl font-bold text-emerald step-num">04</span></div>
+                <h3 data-id="1083" class="text-base font-bold text-navy-900 mb-2">Program Launch</h3>
+                <p data-id="1084" class="text-sm text-slate-500 leading-relaxed">Our onboarding team works with you to select an enrollment date, configure payroll integration, and ensure a seamless rollout. No disruption to your existing processes.</p>
+              </div>
+              <div data-id="1085" class="relative z-10 text-center">
+                <div data-id="1086" class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-2xl bg-white shadow-sm mb-5 mx-auto"><span data-id="1087" class="text-2xl font-bold text-emerald step-num">05</span></div>
+                <h3 data-id="1088" class="text-base font-bold text-navy-900 mb-2">Employees Enroll &amp; Plan Goes Live</h3>
+                <p data-id="1089" class="text-sm text-slate-500 leading-relaxed">We handle employee education, enrollment (virtual or onsite), and ongoing support. Once the plan is active, new employees are added automatically throughout the year.</p>
+              </div>
+            </div>
+          </div>
+          <p data-id="1090" class="text-center mt-14 text-sm text-navy-600 italic">Average time from discovery call to active plan: 3–4 weeks.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 7 — PROOF -->
+      <section data-id="1091" class="bg-navy-900 py-16 md:py-20 fade-section">
+        <div data-id="1092" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="1093" class="text-center mb-12">
+            <p data-id="1094" class="text-emerald text-xs font-semibold uppercase tracking-[0.2em] mb-3">Real-World Impact</p>
+            <h2 data-id="1095" class="text-3xl md:text-4xl font-bold text-white">The program works because the math works.</h2>
+          </div>
+          <div data-id="1096" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-id="1097" class="text-center p-6">
+              <p data-id="1098" class="text-5xl font-bold text-emerald mb-2">85–90%</p>
+              <p data-id="1099" class="text-sm text-slate-300 mb-2">Average employee participation rate</p>
+              <p data-id="1100" class="text-xs text-slate-500">Higher participation means higher employer FICA savings and stronger employee engagement across the organization.</p>
+            </div>
+            <div data-id="1101" class="text-center p-6">
+              <p data-id="1102" class="text-5xl font-bold text-emerald mb-2">$640</p>
+              <p data-id="1103" class="text-sm text-slate-300 mb-2">Maximum annual savings per FT employee</p>
+              <p data-id="1104" class="text-xs text-slate-500">Based on IRS-approved program structure and HHS national average cost benchmarks.</p>
+            </div>
+            <div data-id="1105" class="text-center p-6">
+              <p data-id="1106" class="text-5xl font-bold text-emerald mb-2 counter-value" data-target="88" data-suffix="%">0</p>
+              <p data-id="1107" class="text-sm text-slate-300 mb-2">Mental health session attendance rate</p>
+              <p data-id="1108" class="text-xs text-slate-500">Compared to 30–40% for traditional EAPs — employees actually use these benefits.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8 — CTA / CONTACT -->
+      <section data-id="1109" id="wellness-cta" class="bg-navy-900 py-20 md:py-28 fade-section">
+        <div data-id="1110" class="max-w-3xl mx-auto px-5 md:px-8 text-center">
+          <p data-id="1111" class="text-emerald text-xs font-semibold uppercase tracking-[0.2em] mb-3">Get Your Free Analysis</p>
+          <h2 data-id="1112" class="text-3xl md:text-4xl font-bold text-white mb-4">Find out exactly how much your company saves.</h2>
+          <p data-id="1113" class="text-base text-slate-400 mb-12">No commitment. No cost. Just a clear picture of your annual tax savings — delivered within 24 hours of submitting your employee census.</p>
+
+          <div data-id="1114" class="text-left space-y-8">
+            <div data-id="1115">
+              <p data-id="1116" class="text-sm font-medium text-white mb-3">How many full-time W-2 employees do you have?</p>
+              <div data-id="1117" class="flex flex-wrap gap-3" data-group="wq1">
+                <button data-id="1118" class="option-btn option-btn-emerald px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="under25">Under 25</button>
+                <button data-id="1119" class="option-btn option-btn-emerald px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="25-100">25–100</button>
+                <button data-id="1120" class="option-btn option-btn-emerald px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="100-500">100–500</button>
+                <button data-id="1121" class="option-btn option-btn-emerald px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="500+">500+</button>
+              </div>
+            </div>
+            <div data-id="1122">
+              <p data-id="1123" class="text-sm font-medium text-white mb-3">Do your employees currently have qualifying health insurance?</p>
+              <div data-id="1124" class="flex flex-wrap gap-3" data-group="wq2">
+                <button data-id="1125" class="option-btn option-btn-emerald px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="fully">Yes — fully insured</button>
+                <button data-id="1126" class="option-btn option-btn-emerald px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="self">Yes — self-insured</button>
+                <button data-id="1127" class="option-btn option-btn-emerald px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="some">Some do, some don't</button>
+                <button data-id="1128" class="option-btn option-btn-emerald px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="notsure">Not sure</button>
+              </div>
+            </div>
+            <div data-id="1129">
+              <p data-id="1130" class="text-sm font-medium text-white mb-3">When would you like to review your savings analysis?</p>
+              <div data-id="1131" class="flex flex-wrap gap-3" data-group="wq3">
+                <button data-id="1132" class="option-btn option-btn-emerald px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="asap">As soon as possible</button>
+                <button data-id="1133" class="option-btn option-btn-emerald px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="30days">Within 30 days</button>
+                <button data-id="1134" class="option-btn option-btn-emerald px-4 py-2.5 border border-white/20 rounded-lg text-sm text-white/70 bg-transparent min-h-[44px]" data-value="exploring">Just exploring for now</button>
+              </div>
+            </div>
+          </div>
+
+          <div data-id="1135" class="mt-10">
+            <button data-id="1136" id="wellness-cta-btn" disabled class="w-full sm:w-auto px-10 py-4 bg-slate-600 text-white/50 font-semibold text-base rounded-lg cursor-not-allowed transition-all duration-300 min-h-[52px]">Request My Free Savings Analysis</button>
+            <p data-id="1137" class="text-sm text-slate-400 mt-4">We'll reach out within 1 business day to schedule your discovery call.</p>
+            <p data-id="1138" class="text-xs text-slate-500 mt-1">All information is kept strictly confidential. We match you with the right program provider based on your workforce profile and preferences.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9 — RELATED -->
+      <section data-id="1139" class="bg-white py-16 md:py-20 fade-section">
+        <div data-id="1140" class="max-w-7xl mx-auto px-5 md:px-8">
+          <div data-id="1141" class="text-center mb-10">
+            <p data-id="1142" class="text-emerald text-xs font-semibold uppercase tracking-[0.2em] mb-3">What Comes Next</p>
+            <h2 data-id="1143" class="text-2xl md:text-3xl font-bold text-navy-900">Add more value with every program you deploy.</h2>
+          </div>
+          <div data-id="1144" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div data-id="1145" class="card-hover border border-gray-200 rounded-2xl p-7 flex flex-col">
+              <i data-id="1146" data-lucide="users" class="w-7 h-7 text-electric mb-4"></i>
+              <h3 data-id="1147" class="text-lg font-bold text-navy-900 mb-2">Workforce Value</h3>
+              <p data-id="1148" class="text-sm text-slate-500 leading-relaxed mb-4">Pair the tax savings program with voluntary life and supplemental benefits to give employees a complete benefits package — at zero cost.</p>
+              <a data-id="1149" href="#solutions/workforce" class="route-link text-sm font-semibold text-electric hover:text-blue-700 transition-colors inline-flex items-center gap-1 mt-auto">Explore Workforce Value <i data-id="1150" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+            <div data-id="1151" class="card-hover border border-gray-200 rounded-2xl p-7 flex flex-col">
+              <i data-id="1152" data-lucide="trending-up" class="w-7 h-7 text-amber mb-4"></i>
+              <h3 data-id="1153" class="text-lg font-bold text-navy-900 mb-2">Revenue Activation</h3>
+              <p data-id="1154" class="text-sm text-slate-500 leading-relaxed mb-4">Once your workforce is engaged, that relationship becomes a distribution channel for partner revenue programs.</p>
+              <a data-id="1155" href="#solutions/revenue" class="route-link text-sm font-semibold text-amber hover:text-amberDark transition-colors inline-flex items-center gap-1 mt-auto">Explore Revenue Activation <i data-id="1156" data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SHARED FOOTER -->
+  <footer data-id="1157" class="bg-navy-900 border-t border-white/10">
+    <div data-id="1158" class="max-w-7xl mx-auto px-5 md:px-8 py-12">
+      <div data-id="1159" class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        <div data-id="1160">
+          <p data-id="1161" class="text-xl font-bold text-electric mb-2">NEXUS</p>
+          <p data-id="1162" class="text-sm text-slate-400">Business solutions that run themselves.</p>
+        </div>
+        <div data-id="1163" class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <a data-id="1164" href="#solutions" class="route-link text-sm text-slate-400 hover:text-white transition-colors">Solutions</a>
+          <a data-id="1165" href="#solutions/workforce" class="route-link text-sm text-slate-400 hover:text-white transition-colors">Workforce Value</a>
+          <a data-id="1166" href="#solutions/revenue" class="route-link text-sm text-slate-400 hover:text-white transition-colors">Revenue Activation</a>
+          <a data-id="1167" href="#solutions/growth" class="route-link text-sm text-slate-400 hover:text-white transition-colors">Customer Growth</a>
+          <a data-id="1168" href="#solutions/wellness" class="route-link text-sm text-slate-400 hover:text-white transition-colors">Tax Savings Program</a>
+          <a data-id="1169" href="#home" data-scroll="contact" class="nav-home-section text-sm text-slate-400 hover:text-white transition-colors">Let's Talk</a>
+        </div>
+        <div data-id="1170" class="text-left md:text-right">
+          <p data-id="1171" class="text-sm text-slate-400">Plantation, FL</p>
+          <p data-id="1172" class="text-sm text-slate-400">(954) 555-0100</p>
+          <p data-id="1173" class="text-sm text-slate-400">hello@nexusbiz.com</p>
+        </div>
+      </div>
+      <div data-id="1174" class="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p data-id="1175" class="text-xs text-slate-500">© 2026 Nexus Business Solutions. All rights reserved.</p>
+        <div data-id="1176" class="flex gap-4">
+          <a data-id="1177" href="#" class="text-xs text-slate-500 hover:text-slate-300 transition-colors">Privacy Policy</a>
+          <a data-id="1178" href="#" class="text-xs text-slate-500 hover:text-slate-300 transition-colors">Terms</a>
+        </div>
+      </div>
+      <p data-id="1179" class="text-xs text-slate-600 text-center mt-6">Made by Copilot</p>
+    </div>
+  </footer>
+
+  <script>
+    // Guard Lucide
+    if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
+      lucide.createIcons();
+    }
+
+    // ========== ROUTER ==========
+    var pages = ['home', 'solutions', 'workforce', 'revenue', 'growth', 'wellness'];
+    var routeMap = {
+      '': 'home',
+      '#home': 'home',
+      '#solutions': 'solutions',
+      '#solutions/workforce': 'workforce',
+      '#solutions/revenue': 'revenue',
+      '#solutions/growth': 'growth',
+      '#solutions/wellness': 'wellness'
+    };
+
+    var pendingScroll = null;
+
+    function renderPage(id) {
+      pages.forEach(function(p) {
+        var el = document.getElementById('page-' + p);
+        if (el) {
+          if (p === id) { el.classList.remove('hidden'); }
+          else { el.classList.add('hidden'); }
+        }
+      });
+      window.scrollTo(0, 0);
+      setTimeout(function() {
+        if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
+          lucide.createIcons();
+        }
+        initFadeObserver();
+        initCounters();
+        initStepPulse();
+        rebindRouteLinks();
+        rebindScrollLinks();
+        rebindNavHomeSections();
+        if (pendingScroll) {
+          var target = document.getElementById(pendingScroll);
+          if (target) {
+            setTimeout(function() { target.scrollIntoView({ behavior: 'smooth' }); }, 100);
+          }
+          pendingScroll = null;
+        }
+      }, 60);
+    }
+
+    function handleRoute() {
+      var hash = window.location.hash || '';
+      var pageId = routeMap[hash];
+      if (!pageId) { pageId = 'home'; }
+      renderPage(pageId);
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+    handleRoute();
+
+    // ========== NAV SCROLL EFFECT ==========
+    var nav = document.getElementById('main-nav');
+    function updateNav() {
+      if (window.scrollY > 50) { nav.classList.add('scrolled'); }
+      else { nav.classList.remove('scrolled'); }
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+
+    // ========== MOBILE MENU ==========
+    var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    var mobileMenuClose = document.getElementById('mobile-menu-close');
+
+    function openMobileMenu() {
+      mobileMenu.classList.remove('hidden');
+      mobileMenu.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      mobileMenu.style.display = '';
+      document.body.style.overflow = '';
+    }
+
+    mobileMenuBtn.addEventListener('click', openMobileMenu);
+    mobileMenuClose.addEventListener('click', closeMobileMenu);
+
+    document.querySelectorAll('.mobile-nav-link').forEach(function(link) {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // ========== NAV HOME SECTION LINKS ==========
+    function rebindNavHomeSections() {
+      document.querySelectorAll('.nav-home-section').forEach(function(link) {
+        // Remove old listeners by cloning
+        var newLink = link.cloneNode(true);
+        link.parentNode.replaceChild(newLink, link);
+        newLink.addEventListener('click', function(e) {
+          e.preventDefault();
+          closeMobileMenu();
+          var scrollTarget = newLink.getAttribute('data-scroll');
+          var currentHash = window.location.hash || '';
+          var currentPage = routeMap[currentHash] || 'home';
+
+          if (currentPage === 'home') {
+            var el = document.getElementById(scrollTarget);
+            if (el) { el.scrollIntoView({ behavior: 'smooth' }); }
+          } else {
+            pendingScroll = scrollTarget;
+            window.location.hash = '#home';
+          }
+        });
+      });
+    }
+
+    // ========== ROUTE LINKS ==========
+    function rebindRouteLinks() {
+      document.querySelectorAll('.route-link').forEach(function(link) {
+        var newLink = link.cloneNode(true);
+        link.parentNode.replaceChild(newLink, link);
+        newLink.addEventListener('click', function(e) {
+          e.preventDefault();
+          closeMobileMenu();
+          var href = newLink.getAttribute('href');
+          window.location.hash = href;
+        });
+      });
+    }
+
+    // ========== SCROLL LINKS (same-page anchors) ==========
+    function rebindScrollLinks() {
+      document.querySelectorAll('.scroll-link').forEach(function(link) {
+        var newLink = link.cloneNode(true);
+        link.parentNode.replaceChild(newLink, link);
+        newLink.addEventListener('click', function(e) {
+          e.preventDefault();
+          var href = newLink.getAttribute('href');
+          var targetId = href.replace('#', '');
+          var el = document.getElementById(targetId);
+          if (el) { el.scrollIntoView({ behavior: 'smooth' }); }
+        });
+      });
+    }
+
+    // Initial bindings
+    rebindNavHomeSections();
+    rebindRouteLinks();
+    rebindScrollLinks();
+
+    // ========== Solutions nav link (desktop + mobile) ==========
+    var navSolutions = document.getElementById('nav-solutions');
+    navSolutions.addEventListener('click', function(e) {
+      e.preventDefault();
+      closeMobileMenu();
+      window.location.hash = '#solutions';
+    });
+
+    // Logo
+    var navLogo = document.getElementById('nav-logo');
+    navLogo.addEventListener('click', function(e) {
+      e.preventDefault();
+      closeMobileMenu();
+      window.location.hash = '#home';
+    });
+
+    // Hero CTA
+    var heroCta = document.getElementById('hero-cta-solutions');
+    if (heroCta) {
+      heroCta.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.location.hash = '#solutions';
+      });
+    }
+
+    // ========== ANIMATED COUNTERS ==========
+    function animateCounter(el, target, suffix, duration, prefix) {
+      var startTime = performance.now();
+      prefix = prefix || '';
+      function tick(now) {
+        var elapsed = now - startTime;
+        var progress = Math.min(elapsed / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        var current = Math.round(eased * target);
+        el.textContent = prefix + current.toLocaleString() + suffix;
+        if (progress < 1) { requestAnimationFrame(tick); }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function initCounters() {
+      var counterObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var el = entry.target;
+            var target = parseInt(el.getAttribute('data-target'), 10);
+            var suffix = el.getAttribute('data-suffix') || '';
+            var prefix = el.getAttribute('data-prefix') || '';
+            if (!isNaN(target) && !el.dataset.animated) {
+              el.dataset.animated = 'true';
+              animateCounter(el, target, suffix, 1500, prefix);
+            }
+            counterObserver.unobserve(el);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      document.querySelectorAll('.counter-value[data-target]').forEach(function(el) {
+        if (!el.dataset.animated) {
+          counterObserver.observe(el);
+        }
+      });
+    }
+    initCounters();
+
+    // ========== STEP PULSE ==========
+    function initStepPulse() {
+      var stepObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('step-pulse');
+            stepObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      document.querySelectorAll('.step-num').forEach(function(el) {
+        stepObserver.observe(el);
+      });
+    }
+    initStepPulse();
+
+    // ========== FADE-IN ON SCROLL ==========
+    function initFadeObserver() {
+      var fadeObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            fadeObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-section').forEach(function(el) {
+        if (!el.classList.contains('visible')) {
+          fadeObserver.observe(el);
+        }
+      });
+    }
+    initFadeObserver();
+
+    // ========== CONTACT FORM QUALIFIER (HOME) ==========
+    var selections = { q1: null, q2: null, q3: null };
+    var bookBtn = document.getElementById('book-call-btn');
+
+    document.querySelectorAll('[data-group="q1"], [data-group="q2"], [data-group="q3"]').forEach(function(group) {
+      var groupName = group.getAttribute('data-group');
+      var btns = group.querySelectorAll('.option-btn');
+      btns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          btns.forEach(function(b) { b.classList.remove('selected'); });
+          btn.classList.add('selected');
+          selections[groupName] = btn.getAttribute('data-value');
+          checkFormComplete();
+        });
+      });
+    });
+
+    function checkFormComplete() {
+      var allSelected = selections.q1 && selections.q2 && selections.q3;
+      if (allSelected) {
+        bookBtn.disabled = false;
+        bookBtn.classList.remove('bg-slate-600', 'text-white/50', 'cursor-not-allowed');
+        bookBtn.classList.add('bg-amber', 'text-navy-900', 'cursor-pointer', 'hover:bg-amberDark');
+      } else {
+        bookBtn.disabled = true;
+        bookBtn.classList.add('bg-slate-600', 'text-white/50', 'cursor-not-allowed');
+        bookBtn.classList.remove('bg-amber', 'text-navy-900', 'cursor-pointer', 'hover:bg-amberDark');
+      }
+    }
+
+    bookBtn.addEventListener('click', function() {
+      if (!bookBtn.disabled) {
+        bookBtn.textContent = '✓ We\u2019ll be in touch!';
+        bookBtn.classList.remove('bg-amber', 'hover:bg-amberDark');
+        bookBtn.classList.add('bg-green-600', 'text-white');
+        bookBtn.disabled = true;
+      }
+    });
+
+    // ========== WELLNESS FORM QUALIFIER ==========
+    var wellnessSelections = { wq1: null, wq2: null, wq3: null };
+    var wellnessBtn = document.getElementById('wellness-cta-btn');
+
+    document.querySelectorAll('[data-group="wq1"], [data-group="wq2"], [data-group="wq3"]').forEach(function(group) {
+      var groupName = group.getAttribute('data-group');
+      var btns = group.querySelectorAll('.option-btn');
+      btns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          btns.forEach(function(b) { b.classList.remove('selected'); });
+          btn.classList.add('selected');
+          wellnessSelections[groupName] = btn.getAttribute('data-value');
+          checkWellnessFormComplete();
+        });
+      });
+    });
+
+    function checkWellnessFormComplete() {
+      var allSelected = wellnessSelections.wq1 && wellnessSelections.wq2 && wellnessSelections.wq3;
+      if (allSelected) {
+        wellnessBtn.disabled = false;
+        wellnessBtn.classList.remove('bg-slate-600', 'text-white/50', 'cursor-not-allowed');
+        wellnessBtn.classList.add('bg-amber', 'text-navy-900', 'cursor-pointer', 'hover:bg-amberDark');
+      } else {
+        wellnessBtn.disabled = true;
+        wellnessBtn.classList.add('bg-slate-600', 'text-white/50', 'cursor-not-allowed');
+        wellnessBtn.classList.remove('bg-amber', 'text-navy-900', 'cursor-pointer', 'hover:bg-amberDark');
+      }
+    }
+
+    wellnessBtn.addEventListener('click', function() {
+      if (!wellnessBtn.disabled) {
+        wellnessBtn.textContent = '✓ We\u2019ll be in touch!';
+        wellnessBtn.classList.remove('bg-amber', 'hover:bg-amberDark');
+        wellnessBtn.classList.add('bg-green-600', 'text-white');
+        wellnessBtn.disabled = true;
+        console.log('Wellness form submitted:', wellnessSelections);
+      }
+    });
+  </script>
+</body>
+</html>
